@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knock Knock | Always-on-top pulsing alert window for Windows</title>
+  <meta name="description" content="A lightweight Windows system-tray utility that displays a non-activating, pulsing alert window whenever Codex, Antigravity, or any local tool needs your input.">
+  <link rel="icon" type="image/png" href="data:image/png;base64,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">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #f1efe9;
+      --surface-strong: #e8e4db;
+      --ink: #1a1712;
+      --muted: #57524a;
+      --border: #d8d3c8;
+      --accent: #e04d16;
+      --accent-hover: #c53f0e;
+      --pulse-a: #f55e27;
+      --pulse-b: #fff273;
+      --code-bg: #1c1915;
+      --code-ink: #f5f2eb;
+      --font-sans: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+      --text-h2: clamp(1.6rem, 2.6vw, 2.05rem);
+      --text-body: 1.0625rem;
+      --text-sm: 0.9rem;
+      --radius: 10px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 200;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    :where(a:any-link, button, input):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 180ms var(--ease);
+    }
+    .site-header.scrolled {
+      border-bottom-color: var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.95rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 0.35rem 0.1rem;
+      white-space: nowrap;
+      transition: color 160ms var(--ease);
+    }
+    nav a:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(3rem, 6vw, 4.75rem) clamp(2.5rem, 5vw, 4rem);
+      text-align: center;
+    }
+    .hero h1 {
+      margin: 0 auto;
+      max-width: 16ch;
+      font-size: clamp(2.75rem, 6.2vw, 4.85rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+    .hero-sub {
+      margin: 1.35rem auto 0;
+      max-width: 50ch;
+      color: var(--muted);
+      font-size: var(--text-body);
+    }
+    .hero-cta {
+      margin-top: 1.75rem;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-block-size: 46px;
+      padding: 0.7rem 1.45rem;
+      background: var(--ink);
+      color: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease), transform 160ms var(--ease);
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Interactive Desktop Stage */
+    .stage-wrap {
+      margin-top: clamp(2.25rem, 4.5vw, 3.25rem);
+      text-align: left;
+    }
+    .desktop-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 18% 22%, rgba(245, 94, 39, 0.14), transparent 46%),
+        linear-gradient(155deg, #23201c 0%, #161411 100%);
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mock-workspace {
+      padding: 1.5rem 1.75rem;
+      color: rgba(250, 249, 246, 0.42);
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      line-height: 1.7;
+      user-select: none;
+      max-width: 58ch;
+    }
+    .mock-workspace .mock-bar {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .mock-workspace .mock-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(250, 249, 246, 0.18);
+    }
+    .mock-line-strong { color: rgba(250, 249, 246, 0.68); }
+
+    /* Authentic Knock Knock pulsing window */
+    @keyframes kk-pulse {
+      0%, 100% { background-color: var(--pulse-a); }
+      50% { background-color: var(--pulse-b); }
+    }
+    .kk-window {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: min(470px, calc(100% - 2.5rem));
+      border: 5px solid var(--ink);
+      background-color: var(--pulse-a);
+      animation: kk-pulse 3s ease-in-out infinite;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+      color: var(--ink);
+    }
+    .kk-window.paused { animation-play-state: paused; }
+    .kk-window[hidden] { display: none; }
+
+    .kk-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.9rem;
+      padding: 1rem 1.15rem;
+      border-top: 2px solid var(--ink);
+      transition: background-color 140ms var(--ease);
+    }
+    .kk-row:first-child { border-top: 0; }
+    .kk-row:hover { background-color: rgba(26, 23, 18, 0.08); }
+
+    .kk-row-btn {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .kk-row-title {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .kk-row-sub {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: rgba(26, 23, 18, 0.88);
+    }
+    .kk-dismiss {
+      flex: none;
+      display: inline-grid;
+      place-items: center;
+      min-inline-size: 32px;
+      min-block-size: 32px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(26, 23, 18, 0.14);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .kk-dismiss:hover {
+      background: var(--ink);
+      color: var(--pulse-b);
+    }
+    .kk-dismiss svg { width: 14px; height: 14px; }
+
+    .stage-quiet {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      color: rgba(250, 249, 246, 0.72);
+      font-size: var(--text-sm);
+      font-family: var(--font-mono);
+    }
+    .stage-quiet[hidden] { display: none; }
+
+    .stage-taskbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 1rem;
+      background: rgba(14, 13, 11, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(250, 249, 246, 0.78);
+      font-size: var(--text-sm);
+    }
+    .tray-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .tray-group img { width: 18px; height: 18px; display: block; }
+
+    /* Interactive Demo Controls (switches, not a button wall) */
+    .stage-controls {
+      margin-top: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+    }
+    .switch-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem 1.35rem;
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      min-block-size: 32px;
+    }
+    .toggle-label input {
+      accent-color: var(--accent);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    .demo-status {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      min-height: 1.4em;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: clamp(3rem, 6vw, 4.75rem);
+      border-top: 1px solid var(--border);
+    }
+    .section h2 {
+      margin: 0 0 0.75rem;
+      font-size: var(--text-h2);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .section-intro {
+      margin: 0 0 2rem;
+      max-width: 62ch;
+      color: var(--muted);
+    }
+    .section h3 {
+      margin: 0 0 0.45rem;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Architecture Diagram + Principles */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .diagram-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .diagram-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1.35rem;
+    }
+    .feature-list p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    /* Steps */
+    .steps-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+    .step-item {
+      padding-top: 1rem;
+      border-top: 2px solid var(--ink);
+    }
+    .step-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .step-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Tabs */
+    .tablist {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      padding: 0.3rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 1.5rem;
+    }
+    .tablist button[role="tab"] {
+      min-block-size: 38px;
+      padding: 0.45rem 1rem;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .tablist button[role="tab"]:hover { color: var(--ink); }
+    .tablist button[role="tab"][aria-selected="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .tabpanel { max-width: 78ch; }
+    .tabpanel[hidden] { display: none; }
+    .tabpanel p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      max-width: 65ch;
+    }
+    .tabpanel a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    /* Code blocks + Modern Web Guidance Copy Button */
+    .copyable {
+      display: flex;
+      align-items: start;
+      gap: 0.5rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .copyable pre {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      padding: 1rem 1.15rem;
+      padding-inline-end: 3.25rem;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+    .copyable .copy {
+      flex: none;
+      order: 1;
+      position: relative;
+    }
+    .copy-button {
+      display: inline-grid;
+      place-items: center;
+      min-inline-size: 34px;
+      min-block-size: 34px;
+      padding: 0.35rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      background: rgba(28, 25, 21, 0.92);
+      color: var(--code-ink);
+      cursor: pointer;
+      transition: opacity 150ms var(--ease), border-color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .copy-button:hover {
+      border-color: var(--pulse-b);
+      background: #2b2620;
+    }
+    .copy-button svg { width: 16px; height: 16px; }
+    .copy-button .icon-check { display: none; }
+    .copy-button[data-copied] .icon-copy { display: none; }
+    .copy-button[data-copied] .icon-check { display: block; color: var(--pulse-b); }
+
+    .copy .tip {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: calc(100% + 0.5rem);
+      transform: translateY(-50%);
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      background: var(--ink);
+      color: var(--pulse-b);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 150ms var(--ease);
+    }
+    .copy-button[data-copied] + .tip,
+    .copy-button[data-failed] + .tip {
+      opacity: 1;
+    }
+
+    @media (hover: hover) {
+      .copyable { display: block; position: relative; }
+      .copyable .copy {
+        position: absolute;
+        inset-block-start: 0.6rem;
+        inset-inline-end: 0.6rem;
+      }
+      .copyable .copy-button { opacity: 0.82; }
+      .copyable:hover .copy-button,
+      .copyable:focus-within .copy-button,
+      .copyable .copy-button:focus-visible,
+      .copyable .copy-button[data-copied],
+      .copyable .copy-button[data-failed] { opacity: 1; }
+    }
+
+    /* Schema Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+    }
+    caption {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    th, td {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: 0; }
+    th { font-weight: 700; color: var(--ink); }
+    td { color: var(--muted); }
+    td code, p code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 2rem;
+      color: var(--muted);
+      font-size: var(--text-sm);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    footer a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 820px) {
+      .arch-grid,
+      .steps-list {
+        grid-template-columns: 1fr;
+      }
+      .kk-window {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: calc(100% - 2rem);
+        margin: 0 1rem 1rem;
+      }
+      .stage-quiet {
+        position: relative;
+        top: auto;
+        right: auto;
+        padding: 0 1.25rem 1rem;
+      }
+      .desktop-stage { min-height: 0; }
+      nav ul { gap: 1rem; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(1080px, calc(100% - 1.5rem)); }
+      .header-inner {
+        flex-wrap: wrap;
+        gap: 0.55rem 1rem;
+        padding-block: 0.75rem;
+      }
+      nav { width: 100%; }
+      nav ul {
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+      .mock-workspace {
+        padding: 1rem 1.15rem 0.75rem;
+        font-size: 0.8125rem;
+        line-height: 1.5;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .kk-window { animation: none; background-color: #f99b44; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a href="#main-content" class="brand">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAB8XSURBVHhenZsHeJVF9vCju0JIub3kptx0SEhyU0gPkJCEkJBCS0Ig9F4FUUDFjoAizbYCFnBxraBYkVVXERal6l933VV3sa+uyCK6mnrv73tm3ve9eXOJfv/vu8/ze2bmnDNnzpw7M2+5SVDQ/+LzxBNcWujx2GtrK5MElZWVSbUq+rrWvpjhAXrRHi5Lpb/W7u3r/4bmq8dPZdL48bVJ5eWFkdOmTesfOI//5096enJNfGzkw9FRtr/HRNovxMdGeuPcLm+siltFa8e6I7yxMQKlLnWxer1L0at2bmmj2qt9FJueem//CloMcvwYfRyR3vi4KG9sjPOnmCj7p7HuiP2pqXFTRo0a1S9wbr/6SU6Oz4t3u16PczuwRlgZYDFhtJqx2804HAp2h0XS0xaY1LYoTapMtPuy7enjr9t75PpxRH+lras7lXqP3uKXmWxmGbPJYSXW7STB7fxgUFJ8Y+A8+/wkJUTPiHbZ2s12C0abifrBLraVxXGgLpE/j03i6Nhk3honUOtjknrQ9Lry7bGKXCJtFHnfOtGvRyf1Up6o2om+CkdFDKLUyTTfr9YlsqM8jimZ0UQ4rYRbTcREWhkYH7MxcL69PinJsdMS3A4MNjMZ0VaeGZ2Ab246zE+DuYNhjkZqTzlbhyafq9U1UpTSL1fbF9lo6G0C5CIO6SdFjakPP0I/fzDMT+fYhIGMSrYTYjESH+MgOTF6c+C85SctLckTG23vMtrNVKe6+HpGGixKo31OKj/PTqVNMCuFtlmi1EihbWYK7QKpS6F9dqrCrAA0+a/pA/pLf1Kv+L/YhyrT7HQ6Ga9IyMI0OuelsTQvhnCbibhoO3Fx7imB8w+KiXYcsdhNZMfa+HaOBxZl8PPcwbTNHdyrVEiViAEEIkmCNiGbO5h2wRw9qYps7mA6VF2HkItg5wymTSDGkH4UvZSJuuZPjyqXPtTYNJ30E4BvYRoszaTZ4yLUYsId5fiuoKDA7J+8xzNwhNvtJNRi5Nm6RFiWwc8L0mibLxjcJz+Lcp6uLlggyjTaRN8FabTL/ooPYdNjp/pV+/di3mB+VvH77OWrx6eU6XXquIqvHpmYC0sz+GhqCtFOC1FRTlIGxq3yJyDe7dxljbBRm+bCu8RDx6J02hal0y5YqNC2MI12SY/Mj2Z7ERmy7FiUIemxF/IMOnR9xZhC17EwTZHLuiLXkHZqH71c8y9R++njaFuszIcrMllZ7MZgtxAf63rvuuuuuyToxhtv/E10lP0f4tu/tzoJrsymbXEGbUs8tC/JoH1JukTI2vVInYZqq8l72XjokGhyj0pvezmmSqBOq0sfMh6trrJUaWv0imWJR86lbbFHJuCNllSsDgtRLrs3LS0tIaggLc0R5bL9aLKaeaU5Ba7Kov3yTNqWZdK+zEP75RkKSz20Lc2g7fIeWZssRbu3TJHrUfVLVdulStASvV1fMn3/X5T1jkGgj61NnY/viiw+m+chKcqKM8JGfLx7RJC4fRR3XnabibemDYZVWbRdkemnfbmHtuWZtMlS5QoVta7Y/IJ+eYZOL/xpPhW0uih/GTF+T992EZcYV0O10erK+D1zaLtCzCkL74osvl2ahSfWRmSUk6KiIY0yAXHuSK/DbuLYjMFwdTbtYhUIruyLTEmHWgqZqHesyKR9hSZXbP0yP8K2L7LVUumvydtXaGh6DdVuhYfOFZ4e/2ocgX6kryuz8K7M5uyyLDxxNnkQ+hMg7qsddjPHZg2GNdm0r8qkfVUWHauylHJlFu0rlfLXaF+ZeZFMo3NlFt5VWXhX68rV2XhX5+BdlSPrvtU5+FZn06WO2UO2ihKTVgqfev+dasx+esWWhe/qbL67IhtPnENZAflZjUHi6U5uAbuZt+ekww25tF+TQ/vVgmzar8lWSolO3qudI/t0iH7SXrNRdFw3BG7M4+erc/hpdTY/rxZljtK+egj/lWWOLP+7OgeuHyLpuDpHEjhOr3YfccgYZKmX5eBbk8PZq3KUBERqCaisTBJPVDaRgHkZcFMe7WuG0H5tDu3XirKHjjUK/rYq61XX69cMgVsK+Hh5DjMKoilIdlA00EmJSvFAByWCQU5KBkVIXX6Sg7GZLt4UX8YthXSsyVV8qmPLcQLG9o+p16/JpeNarW+ubPuuz+XsqiF44u09K0A8R4tHSZmABRmwNp+263Npv34I7bLMpU2sCrV+ETfk0a7XX6f0a7shD+/N+Xx+dS6ZiU76GY1Y7BYsditWPQ4rFodairbNQohZPE1aODzfg2+t6l+Mc31vOmSpxdoTr6DDH58Wo4gnj7PX9JUAbQss9MD6AjpuyqXzplw6buxNZ696Hh03aeT2IHSqnNsKuak6kcuMRvk0Fu2ySax2CyEmE6FmgZkBJuVxOypC0cdE2gg1WxiXHYnv1ny6bs6XPqVfMb5Wl3Hm9YrLjz6mm5U+rM3juzV5eOL1W0CeAZEyAccWZ8LthXSszafjlrxfQeg1Atv5dK7No/PWfLi9iKmFMYSZjUS7rMRE2jGYjXKZr61P5p6mVO5uTGVjQzI16S4MFjNRuiQNSXLw35vz8a0roHOtghJbPp26WDq19s2BcebRIWJZK2LKh3UFnLs+X7cCxFVAOwRtZo4tzYI7iuhYV0D7ugI61uXTcWuBjp52uyiFTS+9yrpCOtcXwqYSphfFEmYyyQQYLCamFbnpuL2YczcX8NHqfD5alccX1+TClhJuH5eCwSru0mxYbBbyk538uLYQ34YiOoXPdYXStxxXwz9mQF1Hp6RQrsjvbiogM8GOS64A7TKoJeDyLNhcRMeGi534EVtEBLG+LwpoF+WGQjpvK4Jtw5lZEseloQYuCw0nxW2jY8sIHp+dgdVqwmo1Y7OaMZpNrBmdDPeWUpMZySUhBvqFGykcFMFP64vw3VZMx/oimVRRauOJtp6eOBSbTjEPEa+qFyvy3C1KAiIjHeRrVwF/ApZnw5ZiOm4r7M0GpWy/vYgOSYBetDVuK5Bl18YiuLuUiYWxpLrtPDg5lR9uK6Jt83BykiPkno+MsMl973TasNss/G11Ll1bSnh6djrlaS55eP54WzHeTcXquDpuE0kOjEPTC/veus7bi2BTEd/dWohHnwDlEIyQZ8DxFTlw51A67yim645iOjfquKMY7+YS2DaUrk2KXo/so8k3lUi6twzl9LVFdN5Zxodr8lgzOpHcJAcRTovcEgrKnnc6raTFO1hSkcCxFdlwVynvrCnix9tL6N5cTNfmYjo3K37FOGI8PULG1hJ8W0p6y+/o6cO2Es5tKMaTIA7BvhKwcgjcO4xO4USwVTBUll3bhtK9bShfij155zC6pFyHSMxWlW1CPwy2l/LVhqHMr0jEbDESbDBgs4vJi0mLyYu62o6043BaCTUZCTMaaMiN5vSaAunDu20oHXKcgHFljMqYIqav1xfx06YSfHcOpWuLLh7VnruHcW7jUHUL9LoMRsgtcHx1HuwopVOsAsFdwyRddw+D+8u4ZnQSBqOBV5bnwM4yOu8aLvUdKortcLz3lsJDlTwyx0OU0yQnFR1pITJCXOfF0tdWgJKAqEib/+BzOa1ER9rkFcFgMnBTQzLsKIf7yui8czhdYsw7lbEkdw/Hd18pZ9YWERtpZXxuNF33lOK9p/Si+MQZc27zMDIDV0BMTITXZjNx/Np8eKCcznuHK9xTSoeYzO5K3ry6gAHhBgaEhXNkVa60Y+cI2F5G572l0rbznjK6f1cGu0eybUo6YSbl5kdMVtxomcxGcpOdxEdbiYqwyklrkxfkDXQinknEo3l0hFXeDPULN7CgMonunRX4tpfRcY8Sl8ArxhIx7BjBlxuHkhBlIeiyUO6b7oHfV/nj6lDx3VfGuS3DyUxUVoAuAS6vzWriuFhyD1XSvX0EXSLj942ge3sZXQ9UMjrXTVD/MG4aNwh2V8gE/GvzcM7fVSaD69peTtd9I+D3I9kx00NweDiRLou8qRGJy0t28srqQnh4FLU50QQFh2G0WDBZLfQLM8pn9B/uGcFfbxtOfW40/cLCcan3Dv3CDCwemShj69o+QolrRzltvyvn803D4f5y2FXBvsU59A83khzr4JutpfjuL6fjPsW+8z6RrHLO3VmKJ1FcBvVnQLSagOsK4OEKuu4fIekU2X24kheX5XDZgHCykl38sKMKHqnig3XFRDvNNBXFwq6ReO+vhD2jOHFTMVarEbvdRJTLSqjRxKJRyXTtGsmxG4o5fnMJX99ZxoKqZJpK4mgqctM6PF72E5M5uLIAfl/JHa3pciWI9/quCKu8jD44JxP+UI13ZwU8Mop1EwdjMBh4flkO7BFxjaapJJ6g3wxgQ1OqlHXtKKdrZzldO8SXVsm5u8p6J0C7DIoEHLuhEPZU0vVgOd2SCtgzksklsQRdMoA7JqfBU7Xw2GhaS+MJCurPjLIEGYxY9l17qhk1JAaDWfwQYaN/aDjLa5Jh/xi2TPPI7RMTYeG5K/Pp2FVNx84KOkVwu6s5eetw8gZFENQ/lAUjE2BvPQ/OzWJAmEGeHXa7hWS3na/uLlcm+2gNW6akE3RpCEMGRvDfB6tgby0HVubzm+AwcpKd/LyjAt+uSrofqJCrWKygc/eOwJOonAG9nwatRo7fVAR/GEnXQxUSMdDXd1fIw8VmMfLRbUPhqdGcWj8ck8WM22XlzKZSfI9UwZM1PL0inxCDQZ7qZouZ6iEx8Eg1N05IkcvYFWFTfrqymEiJtZGT7CBvkEsGZLOZ5RVCnAViGbeUxMoVtaJ2IKFGs9wKweFGbmxSvgTvrip+fnAkw9KjuCQ4nD1LcmUCftpZLicfHGbgyI0l8HgNXWLr7KqU2/M/95XjSXIQ6bL33AkqVwETJ9YWw2NVdO6qUDo8VcMLVxdxaXA4tXnRyjf9VA2rxgwi6DchXDMhTX673t+PwvdYNQ0FbvntiyUrVtSHW8v5cGsFl/QPw2G34I6yy4kIvcMuDjmREJv8duXpLx+E7LIUK+6xy3PpeLyOtEQnNpv4HdBKWoKDc9sr8e2phn31PL68gEsGhFGXH4NXxLd3NFc1DCTotyFsnJYJT9fTJVbn7kq5df+zs5LMJCeRrl73Aco7wZPrSuDJarrEOfBwBeyrYV1rupzszZPS4dk62h8eSUFKBMGhBo6uL4X9DTLzH24txeUwyYkYzGZahsXCM3W0PVrD8oZB8nlAfCviQAwJNxISblJLIyEGtQw3qjZGxhfH8s3OSnihnnUtg2U/kZyQ8HD2X5kHT9fBk7WcfaCGxFi7vHqc2VYq7fetLOTS/mFMKkuUX5h3TyXdeyrh0Sq+f3AkmXIF9JWADUPh6Rq6H62U8HQ1s0YmyEvLoysK4MAYztxVhrBNirFxbpeScZ4fw5OrCggJN8jLW7jRxBNXFcD+OnyPjZLfwqG1Q9kyy8PmmZlsnZ3FllmCTLbMFmSxdXa2ZNOMTJ5ZlY/3iVq5rQTvbSqVqyYiwkZwuIE1zYPlmL7HRstVUFsYS1C/UF66tgBeHse7WyrkJbcozUWH2J5PVNH9WBU8Vc353VV4Ll4ByhY4Kfb4s6PpfmIU3ierZDIaimLlEv7jDcXwx3Gc2FgqD7PSzCi8T9Tge6oGDoxj/fRMQg1GuQJcTjN/v7sC9tfT/XiNtGN/LbzYoPBCfQB1Svm80I2RK80nVuLjIgGjaXusjrzUSCxWC0azmcnlSfDcWLxP1sLz9SytV7bkQ8vy4JUJfLa9ikinhYFxdr7bPRL2iTnVyC/r/MOjyEh04LpoBVhNnNg4FJ6vxbu3Bt8+JeiqvGguDQ7j0NoSeG0cb24opX9oGPXFccoE942WWV8+LpUwg1Hu7dR4B9/uqpL6rr21dD5VQ9dTtX46dSj60UpdY2+dX+/dVw/PjqG2wI3RZMJisTAqX2yvMYrupbFcNymDoN+Ecu+iPPhTM189UIU70kJctJVvdlfJhHr31cEztfxnTzUZSYEJiFYScFzcVLxUj/fp0fj218llVlPg5pJ+obx2Swm83sjRzeXy0jSqwA3PNuB9ph4OTmBRg0iACXFLnTXIxfeP1sKz9XQ9XadSS9e+Wl1blUnq6Non0Nq1dIvymTq6hf8XxtFYmoBBJsDMiJwYvPvH4hXnz8vjWdmYRtCloexcVgCHJvL5g9VERVhIdNs4+0i1XFneZ+rguTrOP1qjJsAe8DgsLoNby+DgGLpFxp6rl99sy4gEgi4dwNPXlcDhZj7cOQqLxSRP5h+eFEt3LLzWxFVNafIMcDospCY4+eaRWnihge79dSq1kq5na+l+rk6O0f1sLV1CLmRqW9pp7efq8D0vEjCW6oJYeWk1mU3UFMbCS+PxPT9WJn9imYgxRInxyET+dn81ZouJrIER/LRXxFFPt5jPSw2cf7IWT7JTScCQXgkwcfKucrnMu0UHMfCfxrO6OY2goGC2iuV1pIX/7q0jLclJmMHA+ztGwWuNcKiZTfNzCA4Jl8/34pJ3+p6R8Op4vM83SF8Cr4q+3ldbyl6ox/tCAxwcy/d7G8hIjpB+xbjTq5Lh1UY4MJ6f90/Akxwh5e/dUwFHW3hlYzm/DQ6jTtylvjwG34uKP+lrXz2egQEJcEcrD0MnhYPXx9P1YoOENxv5w7UlMrtTqwfCG01SP6M6SSblzssL4O0WODSBA+uHERouboLssvzdFYXw54l4XxyL96UxeA80KLyk0K2WftmBegWhOyDsx9D90hg41MjhbRVy1YmHquCQMG6fkyVj43ATb2wdSf8QA4XpkXSIhB1t5vYFQ2R817RmwpFmOVbXSw3wx7Gcf6YBz8AIIiNEAjKUd4IyAeIQ/F2ldNz98li6XxaDT+DjPXXySS4uxsa34jb47WZeXF/KZf3DyE+P4ueXx0m7s/vqGRTvwCleb4t9OsSN99UJ+F4dh/egYCzdB8fgPdiglmNV9HWFbmmvwFsTWTguRSZVPFtYLUbevqcSDisJmDIqmaCgAWyYPwSOTZSrtrrQzSW/DeH5DSPgrRbpr/ug2KrjOP/sGJkAl0yA9jSoPgyd2D4SjjTR/cp4ie+1CfDmREaK6+wlwexZUwSnJtP5egulQ9wyyxvmZyur4MQUljRlEBou3gDbGBAaxmM3lEh77yvjJd2vCr9j/f5l+9VxsvTqUe15eyLv76qR9x1OhxmTyUR5fixdhybBsUk8v76UfsGh8pX7l0+Pg9OTef+haoyGcBKirZx9RnyJTXhfmyD98sYE/vPcWHUF6N8HiBVgMXFy50h4qxnv6xPwvt6I909NcKKF7VflywefUcXxcHQKnGrlxY1lBAX1oyQ7Bo62wskpnHqoDrPJgMshXnaaSEl08OWzY6UP35+EP5XXdHWBGE/Wm6SdQGyfziMtVBXFEW5UHogu6x/K7uuGwrvT4J1pLG7KICjoUu5YPETGxLvTWTUti6Cgy1gyIRWOT8In5vF6k4Q3mzn/4nh1BQTeB4gEPFAlg/W+2Yj3zSaJ2EPnD04gfaCL3/YP46lbS+GdVhngC5srOLlbbItWfEda4NQUFoxLpV9wCLFRNoxGI6VDYvj2YCO8O0UG4HuzGe+hZrxqXcN7qAmf4M1mONlK97FWZtSnEBJmICbKRli4kWHZ0bQfnojvaAu+tyfzyb4xPLm+jK5DzXBqEh88UkeETL6R9/fUKgkQ/g+rfo+28P3LjXgGKrfC/ldisdER8ipw6qFq6ch3pAnvkWa8ojzcDH+Zzq7rS+UDSnKcjU/F9ffEZPifaXLSviMT8YoEHJ/Et680k5kaiVG+BrMREhpOXnoUx/fUwwcz4Z0p8NYkOQmvmIjgzy0yODFx/jaTzw40Mr48if4DxEsV5Y2x027h1O/rZX/vkYlyTI5PhvenyfKnwxMZXRwrV+WKKZnwl5l4/9yCVxzEci4T4e1JnH+lGc8g5Va453cBNQEnH66Bd1vxvjVRQQT5Vgu+Y610n5xG7bAEgoIu4UlxuPx1mtQpNhPplhOaJAc+9dhYeSsqXlbEuKyYTEZcdjNXTsvivSfGwKmpSjIks5Ty3el89mIjG68oYGC8nXD1sVr8bjAgJIzHb6uAv8/G+9ZkusW4MsYWut+aKJPy0d5xXPrbAfLm55tXmuG0iG8y3rcm0X10koyTE62cf21i7wToV8DJPaPh/Sl4j7XgFctHcGyyXG68M5V/HWjk8fVl/HhoIr4Tk/Ee643v+GRpz99ncXhXLbGRFkJDxVOcDZfDIifitJuoKonjyulZbL2qmHtWD+X6ebmMr0wiLspC8IBQxB9ruKOsmMVvhuEGdt0yTPrkxFR8x1vVcXTxiS/o7Sm8sG0k74sEvzcd79uteI+1Sp1AxCdW6/dvtOAZpDsE9SvglLh9/WA6vpOTVVp76nLJT4GPZsHpKbIt9SeETSu+U4IpCida4cOZfPRiM6OHJ9E/OEwejuIy5nJa5IoIDQ1XCAsjNCxcrhaxzJVv3US//iHkpEfzxu56+Hi2stX84+jiUkHw95lyu/pj0lD7iPgvHJ7kT4D/jZD4y21xK3zq8XoZuO+dqfjeae3hXa2cgu8dgdBPxXtaKX3v6lB1vtNTZbJ8f53F9puHk5XmIiQklLDQMGwWs5ysyyESYiXCIV6gmAkXb50HhJHgtnHj4iF8f2wanJmH791peKX/KSr6WHRxqjGKA9dvJ2zU2PjLNC4cbcUzyKXcCOmvAiLrp55sgH/MhPem9iAOGR0+wXvT8b2v4O1VTpV673sz8L03A+970+Gv0+Gzufx0ehr7f1fNkinZDM+PZWC8Q/lNIMJCQqyd/Kxopk9IZ/ftlXxzeDJ8OkceiMKH8K2NI8dXQR1Pq/egtTVbpa/w9/3bU/GkaCtAPQO0x+FTe8fAJ7NlpsQh55NMl4iJ9FX3/XWGrt6j72XzlxnKHv58PnyxkO6/zOabw618fLCZD19u4os3JtH2PzPhs4Xw5QL4eI7qV4/wOUMlMIa+kTZiS6tx8uEsLhyfriZAvBPsdRk0cnrfOPh0LnwwA/6mMbNvxH6Tdc1GLf199boAPpwF/5wDn6icmQ0fqfayf+AYffELvn+R2fCPefxwagaZKWILOCgq0iXAIVbAM+Pgi7n4xDkQgAjaJwIX+1ochCpCJuUqep0mk+dKgC/Fz8xetn4bvQ/dGP5xLopB9NPZ+fsocn/sZ+Zw4fQMMlNdymVQ/JlcTU1Ncpw7ErkCnh0PX83D9/EsP/JMEKfwP2ar5RyJT5Si3QtVJm00e8EsEL70drK/RoAfTee30et68Am/2jj+8ZWxfb3kKp/M4cL/zCRzcCSRLiclhTlNQZWVJTHuKGe72RjOn/eOg38vxHdmrrJEz8zBd2aOrPsEZ+bi+0RjntL+Nf6p+LlILk522f9/4UPY/FOUylYRpVJXSomMT9XJ8XTxir6y/1z4cj7fnprOwAQnLqeNpKS4kUHiH4oiI6xfBPcP5eFtVfDjMvhsPnw6z4/vM8F8eYj5xEH2+QJp4/t8gZT31s1X+kv5PNDQdDr89gF1P6qfPv35mdvDp3NVG1Gfo5xnsq3G+J8lnD7YgtVslH+cMXhwcor6zxIRzxnCwpk+MQt+XAFfLFARp/Z8mTl5OkvESa2e1gH4/PKF8rTvKQP7LpS2vi8EveV+hE7vr69xZV8tPh1azLIUdsLfAmhbwaabRhAaEoo72vlpY2PjZTIBKSkJLe5oBw6bifdfnww/Xq4M9pVgkcK/FsK/1LqUi/YCFVHX2Qai6f+1EJ9sq/h96ex0/XxfLcSn66uMqSs1exHD1zpZX7F8t4QfzyzEkxopb8sHJbu3+P9hQmyD2GjHP8VdWk1FEr4LV8D5ZfDNEnz/FizG9+9FCt8IFvaU4swQ6OR8s1BF7eNHkSs2qi9VLvoKmZ4evcIv60R8i0GixuyPfQmcvRy8V3PVogL6XxZMbLSjs7g4O8GfALkKkhPGuaMchPQPYdm8fGhbLZcM3y7F9+1SOCscLcF3djF8uxjOLsb3bQ9SFoCw1ez7svNJf0v88kCbQLnSXqKg+ZY+1BilXpQ6LiwHrmHHlhrCQ8PkL1exMa6be01e+yQmuDfHRTsIHRBGY8NgPnxnFvhWQcdK+OEK+H4ZXLhch9oWcslyZUA9QiblwlbFbyvaAXaBXKS/Qm3rxuvVR/XZdiVwNee+WMzKpYUYw8LkC9vkhOiX5b/K/NJnYKJ7q1wJwaFEu8xctayY1w9M4au/zef7TxZx4VONxVz4TOF7UReyz5Zw4fMlXPhsqcoS1U7IBD19emSarWp/Eb+mU/182oOI5d8fLeDEoWncfmsl6SkuuezFG+XkJPdLc+fOHRA454s+8fHRM6Mj7V+Ld/yGkHAsBgMJsQ7SUlxkpEYqDI7EoxIoE/V0Fb8uNVIeQFKv76PK9e3Avkq/KN14UQqiHWCXnhJJUoIDu8VIWHAYEXbxZzr2tvgY1y1A4FR/+ePxeOyDkmOviYuJOB0dYesSj6xREXZ5Dx3pFNh19G67nHYi1NLldKilQu9+vfsE2vVl35dMT1SEA5dD/AGmndgo5z8GJsZsy84erFzv/38/BVlZSYMS3WXi6Uk8Q4v36b3oS3YRGRfLLuonbDR+pd9FcrWen9Uo7u/TUpJG5uZ60m644QblOv8rn/8DIay796vT9/QAAAAASUVORK5CYII=" alt="" width="34" height="34">
+        <span>Knock Knock</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#connect">Connect</a></li>
+          <li><a href="https://github.com/shaimach/knock-knock">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <h1>Never miss an AI waiting on you.</h1>
+        <p class="hero-sub">
+          A single always-on-top, pulsing Windows alert window for Codex, Antigravity, and any background tool that needs your input.
+        </p>
+        <div class="hero-cta">
+          <a class="btn-primary" href="https://github.com/shaimach/knock-knock/raw/main/KnockKnock.exe">
+            Download KnockKnock.exe
+          </a>
+        </div>
+
+        <div class="stage-wrap">
+          <div class="desktop-stage" aria-label="Interactive Knock Knock desktop preview">
+            <div class="mock-workspace" aria-hidden="true">
+              <div class="mock-bar">
+                <span class="mock-dot"></span>
+                <span class="mock-dot"></span>
+                <span class="mock-dot"></span>
+              </div>
+              <div class="mock-line-strong">editor.ts &middot; You keep typing uninterrupted</div>
+              <div>export async function runPipeline(jobs: Job[]) {</div>
+              <div>&nbsp;&nbsp;const results = await Promise.all(jobs.map(execute));</div>
+              <div>&nbsp;&nbsp;return results.filter(Boolean);</div>
+              <div>}</div>
+            </div>
+
+            <div class="kk-window" id="kk-window" role="region" aria-label="Simulated Knock Knock alert window"></div>
+            <div class="stage-quiet" id="stage-quiet" hidden>All clear &middot; Knock Knock stays hidden in the tray.</div>
+
+            <div class="stage-taskbar">
+              <span>Working in another window (focus stays untouched)</span>
+              <span class="tray-group">
+                <img src="data:image/png;base64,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" alt="" width="18" height="18">
+                <span id="tray-status">2 alerts active</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="stage-controls">
+            <div class="switch-row" role="group" aria-label="Toggle sample alerts">
+              <label class="toggle-label">
+                <input type="checkbox" id="toggle-codex" checked>
+                <span>Codex approval</span>
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="toggle-agy-msg" checked>
+                <span>Antigravity message</span>
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="toggle-agy-q">
+                <span>Antigravity question</span>
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="toggle-pulse" checked>
+                <span>Pulse animation</span>
+              </label>
+            </div>
+            <div class="demo-status" id="demo-status" role="status">Click any row to simulate focusing its app, or click &times; to dismiss.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <h2>One pulsing window, any producer</h2>
+        <p class="section-intro">
+          Knock Knock owns only the alert window and tray icon. Every app connects through a single local alert folder or CLI command, so updates to one tool never break the rest.
+        </p>
+
+        <div class="arch-grid">
+          <div class="diagram-frame">
+            <svg role="img" viewBox="0 0 580 270" xmlns="http://www.w3.org/2000/svg">
+              <title>Push hooks and pull watchers write JSON alert files into the local Knock Knock folder, which drives the always-on-top pulsing window.</title>
+              <defs>
+                <linearGradient id="kkTile" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f55e27"/>
+                  <stop offset="100%" stop-color="#fff273"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Producers -->
+              <rect x="8" y="20" width="184" height="62" rx="8" fill="#faf9f6" stroke="#1a1712" stroke-width="2"/>
+              <text x="22" y="45" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a1712">Antigravity hooks</text>
+              <text x="22" y="65" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#57524a">Stop &amp; ask_question</text>
+
+              <rect x="8" y="104" width="184" height="62" rx="8" fill="#faf9f6" stroke="#1a1712" stroke-width="2"/>
+              <text x="22" y="129" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a1712">Codex watcher</text>
+              <text x="22" y="149" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#57524a">Pull desktop logs</text>
+
+              <rect x="8" y="188" width="184" height="62" rx="8" fill="#faf9f6" stroke="#1a1712" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="22" y="213" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a1712">Any script or CI</text>
+              <text x="22" y="233" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#57524a">KnockKnock.exe set</text>
+
+              <!-- Connectors left -> middle -->
+              <path d="M192 51 C220 51, 218 135, 244 135" fill="none" stroke="#1a1712" stroke-width="2"/>
+              <path d="M192 135 L244 135" fill="none" stroke="#1a1712" stroke-width="2"/>
+              <path d="M192 219 C220 219, 218 135, 244 135" fill="none" stroke="#1a1712" stroke-width="2"/>
+              <polygon points="246,135 237,130 237,140" fill="#1a1712"/>
+
+              <!-- Alerts Folder -->
+              <rect x="248" y="86" width="144" height="98" rx="8" fill="#1c1915"/>
+              <text x="262" y="112" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#fff273">Local alerts</text>
+              <text x="262" y="134" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#f5f2eb">codex.json</text>
+              <text x="262" y="152" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#f5f2eb">antigravity-*.json</text>
+              <text x="262" y="170" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#b7b1a5">atomic JSON files</text>
+
+              <!-- Connector middle -> right -->
+              <line x1="392" y1="135" x2="424" y2="135" stroke="#1a1712" stroke-width="2"/>
+              <polygon points="427,135 418,130 418,140" fill="#1a1712"/>
+
+              <!-- Knock Knock Window -->
+              <rect x="430" y="74" width="142" height="122" rx="6" fill="url(#kkTile)" stroke="#1a1712" stroke-width="4"/>
+              <text x="444" y="106" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1a1712">Knock Knock</text>
+              <line x1="434" y1="120" x2="568" y2="120" stroke="#1a1712" stroke-width="1.5"/>
+              <text x="444" y="142" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#1a1712">Always on top</text>
+              <text x="444" y="160" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#1a1712">No focus steal</text>
+              <text x="444" y="178" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#1a1712">Click to open</text>
+            </svg>
+          </div>
+
+          <ul class="feature-list">
+            <li>
+              <h3>Never interrupts your typing</h3>
+              <p>Uses native Windows no-activate tool-window flags so alerts pop up topmost on your active monitor while keyboard focus stays in your current app.</p>
+            </li>
+            <li>
+              <h3>Self-healing and manually dismissible</h3>
+              <p>Watcher processes attach their PID so crashed adapters auto-clean, informational alerts clear when you focus their app, and every row has an instant &times; button.</p>
+            </li>
+            <li>
+              <h3>Zero external dependencies</h3>
+              <p>A single lightweight Windows binary compiled against built-in .NET Framework 4.x with no background server, open ports, or installer bloat.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="wrap">
+        <h2>Install in under a minute</h2>
+        <p class="section-intro">
+          Download the standalone executable (or build it from source with <code>.\build.ps1</code>) and register it once in your Windows Startup folder.
+        </p>
+
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-num">Step 1</span>
+            <h3>Place KnockKnock.exe</h3>
+            <p>Copy <code>KnockKnock.exe</code> into <code>%LOCALAPPDATA%\Programs\Knock Knock</code> so Windows can launch it outside synced cloud folders.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">Step 2</span>
+            <h3>Add to Windows Startup</h3>
+            <p>Press <strong>Win + R</strong>, enter <code>shell:startup</code>, and create a shortcut named <strong>Knock Knock</strong> pointing to <code>KnockKnock.exe</code>.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">Step 3</span>
+            <h3>Launch and connect tools</h3>
+            <p>Double-click the shortcut. The orange door-knocker icon beside the clock shows Knock Knock is watching for alerts.</p>
+          </li>
+        </ol>
+
+        <div class="copyable">
+          <span class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="install-snippet" aria-label="Copy PowerShell build and test commands">
+              <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+            <span class="tip" role="status"></span>
+          </span>
+          <pre tabindex="0"><code id="install-snippet">git clone https://github.com/shaimach/knock-knock.git
+cd knock-knock
+.\build.ps1
+.\build.ps1 -WindowTest</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="connect">
+      <div class="wrap">
+        <h2>Connect your tools</h2>
+        <p class="section-intro">
+          Apps with hooks push straight to Knock Knock with zero background process. Apps without hooks run their own small watcher and write the same JSON file.
+        </p>
+
+        <div class="tablist" role="tablist" aria-label="Integration guides">
+          <button type="button" role="tab" id="tab-agy" aria-selected="true" aria-controls="panel-agy" tabindex="0">Antigravity</button>
+          <button type="button" role="tab" id="tab-codex" aria-selected="false" aria-controls="panel-codex" tabindex="-1">Codex</button>
+          <button type="button" role="tab" id="tab-cli" aria-selected="false" aria-controls="panel-cli" tabindex="-1">Scripts &amp; CLI</button>
+        </div>
+
+        <div class="tabpanel" id="panel-agy" role="tabpanel" aria-labelledby="tab-agy">
+          <p>
+            Run the bundled installer inside the repository to compile <code>KnockKnockAntigravityHook.exe</code> and register global hooks in <code>~/.gemini/config/hooks.json</code>. Turn completions auto-clear when you switch back to Antigravity; <code>ask_question</code> prompts stay active until answered.
+          </p>
+          <div class="copyable">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="agy-snippet" aria-label="Copy Antigravity hook install commands">
+                <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+            <pre tabindex="0"><code id="agy-snippet">.\integrations\antigravity\build.ps1
+.\integrations\antigravity\install.ps1</code></pre>
+          </div>
+          <p>
+            See <a href="https://github.com/shaimach/knock-knock/blob/main/integrations/antigravity/README.md">integrations/antigravity/README.md</a> for event mapping details.
+          </p>
+        </div>
+
+        <div class="tabpanel" id="panel-codex" role="tabpanel" aria-labelledby="tab-codex" hidden>
+          <p>
+            Codex Desktop writes approval events to local diagnostic logs. The companion watcher in <a href="https://github.com/shaimach/knock-knock-for-codex">knock-knock-for-codex</a> polls those logs and publishes <code>codex.json</code> into <code>%LOCALAPPDATA%\KnockKnock\alerts\</code> whenever pending approvals change.
+          </p>
+          <div class="copyable">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="codex-snippet" aria-label="Copy sample Codex JSON alert payload">
+                <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+            <pre tabindex="0"><code id="codex-snippet">{
+  "id": "codex",
+  "source": "codex",
+  "title": "Codex needs your permission",
+  "detail": "2 approvals pending",
+  "actionLabel": "Open Codex",
+  "activate": {
+    "packageFamily": "OpenAI.Codex_2p2nqsd0c76g0",
+    "aumid": "OpenAI.Codex_2p2nqsd0c76g0!App",
+    "processNames": ["ChatGPT", "Codex"]
+  },
+  "clearOnFocus": false,
+  "clearOnClick": false,
+  "ownerPid": 12345,
+  "priority": 10
+}</code></pre>
+          </div>
+          <p>
+            Full integration specification: <a href="https://github.com/shaimach/knock-knock/blob/main/docs/CODEX_INTEGRATION.md">docs/CODEX_INTEGRATION.md</a>.
+          </p>
+        </div>
+
+        <div class="tabpanel" id="panel-cli" role="tabpanel" aria-labelledby="tab-cli" hidden>
+          <p>
+            Trigger alerts from any PowerShell script, build task, or scheduled job with the built-in CLI subcommands. Because <code>KnockKnock.exe</code> targets <code>winexe</code>, calling it never flashes a console window.
+          </p>
+          <div class="copyable">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cli-snippet" aria-label="Copy KnockKnock CLI examples">
+                <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+            <pre tabindex="0"><code id="cli-snippet"># Create or update an alert
+KnockKnock.exe set --id deploy --title "Deploy waiting for approval" `
+  --detail "Production release" --action "Open Terminal" `
+  --process "WindowsTerminal" --clear-on-click
+
+# Clear a single alert, a whole source, or everything
+KnockKnock.exe clear --id deploy
+KnockKnock.exe clear --source antigravity
+KnockKnock.exe clear --all</code></pre>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top: 2rem;">
+          <table>
+            <caption>Key alert JSON fields</caption>
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Type</th>
+                <th scope="col">Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>id</code>, <code>title</code></td>
+                <td>string (required)</td>
+                <td>Unique filename key (<code>[A-Za-z0-9._-]</code>) and bold heading line.</td>
+              </tr>
+              <tr>
+                <td><code>detail</code>, <code>actionLabel</code></td>
+                <td>string</td>
+                <td>Rendered together as the subtitle line (for example, <code>2 approvals pending &middot; Open Codex</code>).</td>
+              </tr>
+              <tr>
+                <td><code>activate</code></td>
+                <td>object</td>
+                <td>Brings the app forward on click via <code>hwnd</code>, <code>packageFamily</code>, <code>processNames</code>, <code>windowTitleContains</code>, or <code>aumid</code>.</td>
+              </tr>
+              <tr>
+                <td><code>clearOnFocus</code>, <code>clearOnClick</code></td>
+                <td>boolean</td>
+                <td>Automatically removes the alert when the target window gains focus or when clicked.</td>
+              </tr>
+              <tr>
+                <td><code>ownerPid</code>, <code>ttlSeconds</code></td>
+                <td>integer</td>
+                <td>Auto-prunes orphaned alerts if a watcher process exits or after an expiry window.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Knock Knock &middot; Apache License 2.0</span>
+      <ul class="footer-links">
+        <li><a href="https://github.com/shaimach/knock-knock">GitHub</a></li>
+        <li><a href="https://github.com/shaimach/knock-knock/blob/main/README.md">Full README</a></li>
+        <li><a href="https://github.com/shaimach/knock-knock/blob/main/docs/CODEX_INTEGRATION.md">Codex Spec</a></li>
+        <li><a href="https://github.com/shaimach/knock-knock-for-codex">Codex Watcher</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Header border separation on scroll
+      const header = document.getElementById('site-header');
+      const syncHeader = () => header.classList.toggle('scrolled', window.scrollY > 8);
+      window.addEventListener('scroll', syncHeader, { passive: true });
+      syncHeader();
+
+      // Interactive Knock Knock desktop preview
+      const alertDefs = {
+        codex: {
+          id: 'codex',
+          title: 'Codex needs your permission',
+          sub: '2 approvals pending  \u00b7  Open Codex',
+          app: 'Codex Desktop',
+          clearOnClick: false,
+          toggleId: 'toggle-codex'
+        },
+        agyQ: {
+          id: 'agyQ',
+          title: 'Antigravity has a question',
+          sub: 'Waiting in knock-knock  \u00b7  Open Antigravity',
+          app: 'Antigravity',
+          clearOnClick: false,
+          toggleId: 'toggle-agy-q'
+        },
+        agyMsg: {
+          id: 'agyMsg',
+          title: 'Antigravity has a message',
+          sub: 'Ready in knock-knock  \u00b7  Open Antigravity',
+          app: 'Antigravity',
+          clearOnClick: true,
+          toggleId: 'toggle-agy-msg'
+        }
+      };
+
+      const order = ['codex', 'agyQ', 'agyMsg'];
+      const kkWindow = document.getElementById('kk-window');
+      const stageQuiet = document.getElementById('stage-quiet');
+      const trayStatus = document.getElementById('tray-status');
+      const demoStatus = document.getElementById('demo-status');
+      const pulseToggle = document.getElementById('toggle-pulse');
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        pulseToggle.checked = false;
+        kkWindow.classList.add('paused');
+      }
+
+      pulseToggle.addEventListener('change', () => {
+        kkWindow.classList.toggle('paused', !pulseToggle.checked);
+      });
+
+      function renderPreview() {
+        const active = order
+          .map((key) => alertDefs[key])
+          .filter((item) => document.getElementById(item.toggleId).checked);
+
+        kkWindow.textContent = '';
+
+        if (active.length === 0) {
+          kkWindow.hidden = true;
+          stageQuiet.hidden = false;
+          trayStatus.textContent = 'Watching';
+          return;
+        }
+
+        kkWindow.hidden = false;
+        stageQuiet.hidden = true;
+        trayStatus.textContent = active.length === 1 ? '1 alert active' : active.length + ' alerts active';
+
+        active.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'kk-row';
+
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'kk-row-btn';
+          openBtn.innerHTML =
+            '<span class="kk-row-title"></span><span class="kk-row-sub"></span>';
+          openBtn.querySelector('.kk-row-title').textContent = item.title;
+          openBtn.querySelector('.kk-row-sub').textContent = item.sub;
+          openBtn.addEventListener('click', () => {
+            if (item.clearOnClick) {
+              document.getElementById(item.toggleId).checked = false;
+              renderPreview();
+              demoStatus.textContent = 'Brought ' + item.app + ' forward and cleared the message alert.';
+            } else {
+              demoStatus.textContent = 'Brought ' + item.app + ' forward. Alert stays visible until answered.';
+            }
+          });
+
+          const dismissBtn = document.createElement('button');
+          dismissBtn.type = 'button';
+          dismissBtn.className = 'kk-dismiss';
+          dismissBtn.setAttribute('aria-label', 'Dismiss ' + item.title);
+          dismissBtn.innerHTML =
+            '<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"/><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"/></svg>';
+          dismissBtn.addEventListener('click', () => {
+            document.getElementById(item.toggleId).checked = false;
+            renderPreview();
+            demoStatus.textContent = 'Dismissed "' + item.title + '" without stealing focus.';
+          });
+
+          row.append(openBtn, dismissBtn);
+          kkWindow.append(row);
+        });
+      }
+
+      order.forEach((key) => {
+        document.getElementById(alertDefs[key].toggleId).addEventListener('change', renderPreview);
+      });
+      renderPreview();
+
+      // Accessible Tabs with arrow key support
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      function selectTab(nextTab, moveFocus) {
+        tabs.forEach((tab) => {
+          const selected = tab === nextTab;
+          tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+          tab.tabIndex = selected ? 0 : -1;
+          const panel = document.getElementById(tab.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !selected;
+        });
+        if (moveFocus) nextTab.focus();
+      }
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => selectTab(tab, false));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); selectTab(tabs[(idx + 1) % tabs.length], true); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); selectTab(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+          else if (e.key === 'Home') { e.preventDefault(); selectTab(tabs[0], true); }
+          else if (e.key === 'End') { e.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
+        });
+      });
+
+      // Modern Web Guidance Copy Button (Invoker Commands + click fallback)
+      const timers = new WeakMap();
+      let lastMessage = '';
+
+      function report(button, ok) {
+        const tip = button.nextElementSibling;
+        clearTimeout(timers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        let message = ok ? 'Copied' : 'Copy failed';
+        if (message === lastMessage) message += '\u00A0';
+        lastMessage = message;
+        tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => { tip.textContent = message; });
+        timers.set(button, setTimeout(() => {
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+          tip.textContent = '';
+        }, 2000));
+      }
+
+      async function copyTarget(button, target) {
+        const text = target.innerText.trim();
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          report(button, true);
+        } catch {
+          report(button, false);
+        }
+      }
+
+      if ('CommandEvent' in window) {
+        document.addEventListener('command', (event) => {
+          if (event.command === '--copy') copyTarget(event.source, event.target);
+        }, true);
+      } else {
+        document.addEventListener('click', (event) => {
+          if (event.defaultPrevented) return;
+          const button = event.target.closest('button[command="--copy"]');
+          if (!button) return;
+          const target = document.getElementById(button.getAttribute('commandfor'));
+          if (target) copyTarget(button, target);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # Knock Knock
 
+**Documentation & interactive preview:** [knockknock.machnes.org](https://knockknock.machnes.org)
+
 A lightweight, always-on-top, pulsing Windows alert window for AI agents and background tools that need your attention.
 
 Knock Knock separates **alert presentation** from **app-specific detection**:
@@ -102,9 +104,16 @@ Alerts are stored as individual UTF-8 JSON files in `%LOCALAPPDATA%\KnockKnock\a
 
 See [docs/CODEX_INTEGRATION.md](docs/CODEX_INTEGRATION.md) for a complete specification you can hand to Codex to update `knock-knock-for-codex` to push into Knock Knock.
 
-### Integrating Antigravity (hooks example)
+### Integrating Antigravity
 
-Because Antigravity supports global lifecycle hooks in `~/.gemini/config/hooks.json`, turn completions and `ask_question` prompts can push directly to `KnockKnock.exe` without a background watcher (replace the path with where you installed `KnockKnock.exe`). For interactive permission prompts not yet covered by a hook event, see the discussion in [docs/CODEX_INTEGRATION.md](docs/CODEX_INTEGRATION.md#notes-for-other-producers).
+A ready-to-use Antigravity hook integration is included in [integrations/antigravity/](integrations/antigravity/README.md). Install it with:
+
+```powershell
+.\integrations\antigravity\build.ps1
+.\integrations\antigravity\install.ps1
+```
+
+This installs `KnockKnockAntigravityHook.exe` alongside `KnockKnock.exe` and wires up global hooks in `%USERPROFILE%\.gemini\config\hooks.json` for finished turns (`Stop`, auto-clearing on focus) and `ask_question` prompts (`PreToolUse`/`PostToolUse`).
 
 ## Build and test
 
