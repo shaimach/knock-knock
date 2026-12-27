@@ -122,7 +122,7 @@ try {
     if (($exStyle -band 0x08000000) -eq 0 -or ($exStyle -band 0x00000008) -eq 0) {
         throw "Live window missing WS_EX_NOACTIVATE or WS_EX_TOPMOST (0x$($exStyle.ToString('X')))"
     }
-    Capture-Window $hwnd1 (Join-Path $ScreenshotDir 'e2e-live-single.png')
+    Capture-Window $hwnd1 $(if ($ScreenshotDir) { Join-Path $ScreenshotDir 'e2e-live-single.png' } else { '' })
 
     # 2. Push a second alert (Antigravity) and confirm window updates to 2 alerts
     Invoke-Cli @('set', '--dir', $alertsDir, '--id', 'antigravity-demo', '--source', 'antigravity',
@@ -130,7 +130,7 @@ try {
         '--action', 'Open Antigravity', '--priority', '5') | Out-Null
     $hwnd2 = Wait-ForWindow 'Knock Knock (2 alerts)' $true
     Start-Sleep -Milliseconds 400
-    Capture-Window $hwnd2 (Join-Path $ScreenshotDir 'e2e-live-multi.png')
+    Capture-Window $hwnd2 $(if ($ScreenshotDir) { Join-Path $ScreenshotDir 'e2e-live-multi.png' } else { '' })
 
     # 3. Verify CLI list returns both
     $json = Invoke-Cli @('list', '--dir', $alertsDir)

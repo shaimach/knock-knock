@@ -12,7 +12,7 @@ Clicking an alert row brings its target app forward without stealing focus when 
 
 1. Copy `KnockKnock.exe` into `%LOCALAPPDATA%\Programs\Knock Knock`.
 2. Press **Win + R**, enter `shell:startup`, and create a shortcut named **Knock Knock** pointing to `%LOCALAPPDATA%\Programs\Knock Knock\KnockKnock.exe`.
-3. Double-click the shortcut to start it now. The orange `?` icon beside the clock shows that Knock Knock is watching.
+3. Double-click the shortcut to start it now. The orange door-knocker icon beside the clock shows that Knock Knock is watching.
 
 To quit, right-click the tray icon and choose **Exit Knock Knock**.
 
