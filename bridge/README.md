@@ -28,8 +28,8 @@ KnockKnock.exe bridge token
 
 ```sshconfig
 Host my-vps
-    HostName 100.100.179.19
-    User shai
+    HostName 100.x.y.z
+    User your-user
     RemoteForward 127.0.0.1:47621 127.0.0.1:47621
 ```
 
