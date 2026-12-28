@@ -172,7 +172,7 @@ try {
     }
     Invoke-RestMethod -Uri "$bridgeBase/alerts/remote-defer" -Method Delete -Headers $bridgeHeaders | Out-Null
 
-    $remoteBody = '{"id":"remote-live","source":"bridge-e2e","title":"Remote build finished","detail":"mach-0","actionLabel":"Open Terminal","priority":6}'
+    $remoteBody = '{"id":"remote-live","source":"bridge-e2e","title":"Remote build finished","detail":"my-vps","actionLabel":"Open Terminal","priority":6}'
     Invoke-RestMethod -Uri "$bridgeBase/alerts/remote-live" -Method Put -Headers $bridgeHeaders -ContentType 'application/json' -Body $remoteBody | Out-Null
     Wait-ForWindow 'Remote build finished' $true | Out-Null
     Invoke-RestMethod -Uri "$bridgeBase/alerts/remote-live" -Method Delete -Headers $bridgeHeaders | Out-Null

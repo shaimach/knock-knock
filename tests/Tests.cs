@@ -339,7 +339,7 @@ namespace KnockKnock
                     }
 
                     // PUT remote alert
-                    string payload = "{\"id\":\"remote-1\",\"source\":\"antigravity-remote\",\"title\":\"Remote ready\",\"detail\":\"mach-0\",\"delayMs\":0,\"priority\":5}";
+                    string payload = "{\"id\":\"remote-1\",\"source\":\"antigravity-remote\",\"title\":\"Remote ready\",\"detail\":\"my-vps\",\"delayMs\":0,\"priority\":5}";
                     using (SendHttp(baseUrl + "/alerts/remote-1", "PUT", token, payload, out status, out body))
                     {
                         Check(status == 200 && body.Contains("remote-1"), "PUT /alerts/remote-1 failed: " + status + " " + body);

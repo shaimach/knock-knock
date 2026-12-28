@@ -133,7 +133,7 @@ class TestBridgeClient(unittest.TestCase):
         rc = kr.main([
             "set", "--url", self.url, "--token", self.token,
             "--id", "build-1", "--source", "ci", "--title", "Build done",
-            "--detail", "mach-0", "--action", "Open Terminal",
+            "--detail", "my-vps", "--action", "Open Terminal",
             "--process", "WindowsTerminal,Antigravity",
             "--clear-on-focus", "--priority", "7",
         ])
