@@ -156,6 +156,25 @@
     }
     .hero-cta {
       margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem 1.35rem;
+    }
+    .btn-secondary-link {
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--border);
+      text-underline-offset: 4px;
+      padding: 0.45rem 0.2rem;
+      transition: color 160ms var(--ease), text-decoration-color 160ms var(--ease);
+    }
+    .btn-secondary-link:hover {
+      color: var(--ink);
+      text-decoration-color: var(--accent);
     }
     .btn-primary {
       display: inline-flex;
@@ -368,6 +387,7 @@
     .section {
       padding-block: clamp(3rem, 6vw, 4.75rem);
       border-top: 1px solid var(--border);
+      scroll-margin-top: 4.5rem;
     }
     .section h2 {
       margin: 0 0 0.75rem;
@@ -419,31 +439,115 @@
       max-width: 58ch;
     }
 
-    /* Steps */
-    .steps-list {
-      list-style: none;
+    /* Prompt Card (LLM-first installation) */
+    .prompt-card {
+      margin: 1rem 0 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--code-bg);
+      color: var(--code-ink);
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(26, 23, 18, 0.08);
+    }
+    .prompt-card-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 1rem;
+      background: #27231e;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .prompt-card-label {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: rgba(245, 242, 235, 0.78);
+    }
+    .prompt-card .copy {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      margin-inline-start: auto;
+    }
+    .copy-prompt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-inline-size: 36px;
+      min-block-size: 36px;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .copy-prompt-btn:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .copy-prompt-btn svg { width: 15px; height: 15px; flex: none; }
+    .copy-prompt-btn .icon-check { display: none; }
+    .copy-prompt-btn[data-copied] .icon-copy { display: none; }
+    .copy-prompt-btn[data-copied] .icon-check { display: block; color: var(--pulse-b); }
+    .copy-prompt-btn[data-copied] {
+      background: #2f2a24;
+      border-color: var(--pulse-b);
+      color: var(--pulse-b);
+    }
+    .prompt-text {
       margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.75rem;
-    }
-    .step-item {
-      padding-top: 1rem;
-      border-top: 2px solid var(--ink);
-    }
-    .step-num {
-      display: block;
+      padding: 1.15rem 1.25rem;
       font-family: var(--font-mono);
       font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      overflow-x: auto;
+      color: var(--code-ink);
     }
-    .step-item p {
-      margin: 0;
+    .manual-note {
+      font-size: var(--text-sm);
       color: var(--muted);
     }
+
+    /* Under the hood 2-column protocol examples */
+    .protocol-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .protocol-grid h3 {
+      margin-bottom: 0.25rem;
+    }
+    .protocol-grid .copyable {
+      margin-top: 0.65rem;
+      margin-bottom: 0;
+    }
+    .doc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.25rem;
+      list-style: none;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      font-size: var(--text-sm);
+    }
+    .doc-links a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+    }
+    .doc-links a:hover { color: var(--accent); }
 
     /* Tabs */
     .tablist {
@@ -474,12 +578,12 @@
       background: var(--ink);
       color: var(--bg);
     }
-    .tabpanel { max-width: 78ch; }
+    .tabpanel { max-width: 86ch; }
     .tabpanel[hidden] { display: none; }
     .tabpanel p {
       margin: 0 0 1rem;
       color: var(--muted);
-      max-width: 65ch;
+      max-width: 68ch;
     }
     .tabpanel a {
       color: var(--ink);
@@ -553,7 +657,9 @@
       transition: opacity 150ms var(--ease);
     }
     .copy-button[data-copied] + .tip,
-    .copy-button[data-failed] + .tip {
+    .copy-button[data-failed] + .tip,
+    .copy-prompt-btn[data-copied] + .tip,
+    .copy-prompt-btn[data-failed] + .tip {
       opacity: 1;
     }
 
@@ -640,7 +746,7 @@
 
     @media (max-width: 820px) {
       .arch-grid,
-      .steps-list {
+      .protocol-grid {
         grid-template-columns: 1fr;
       }
       .kk-window {
@@ -662,6 +768,13 @@
 
     @media (max-width: 640px) {
       .wrap { width: min(1080px, calc(100% - 1.5rem)); }
+      .section { scroll-margin-top: 6.5rem; }
+      .prompt-card .copy .tip {
+        inset-block-start: calc(100% + 0.35rem);
+        inset-inline-end: 0;
+        transform: none;
+        z-index: 2;
+      }
       .header-inner {
         flex-wrap: wrap;
         gap: 0.55rem 1rem;
@@ -698,7 +811,7 @@
         <ul>
           <li><a href="#how-it-works">How it works</a></li>
           <li><a href="#install">Install</a></li>
-          <li><a href="#connect">Connect</a></li>
+          <li><a href="#under-the-hood">Under the hood</a></li>
           <li><a href="https://github.com/shaimach/knock-knock">GitHub</a></li>
         </ul>
       </nav>
@@ -713,8 +826,11 @@
           A single always-on-top, pulsing Windows alert window for Codex, Antigravity, and any background tool that needs your input.
         </p>
         <div class="hero-cta">
-          <a class="btn-primary" href="https://github.com/shaimach/knock-knock/raw/main/KnockKnock.exe">
-            Download KnockKnock.exe
+          <a class="btn-primary" href="#install">
+            Install using your AI
+          </a>
+          <a class="btn-secondary-link" href="https://github.com/shaimach/knock-knock/blob/main/README.md#manual-installation">
+            Manual installation instructions
           </a>
         </div>
 
@@ -772,7 +888,7 @@
 
     <section class="section" id="how-it-works">
       <div class="wrap">
-        <h2>One pulsing window, any producer — local or remote</h2>
+        <h2>One pulsing window, any producer &mdash; local or remote</h2>
         <p class="section-intro">
           Knock Knock owns only the alert window, tray icon, and an optional loopback HTTP bridge. Every local or remote SSH tool connects through the same simple JSON alert schema, so updates to one tool never break the rest.
         </p>
@@ -854,145 +970,210 @@
 
     <section class="section" id="install">
       <div class="wrap">
-        <h2>Install in under a minute</h2>
+        <h2>Install by pasting one prompt</h2>
         <p class="section-intro">
-          Download the standalone executable (or build it from source with <code>.\build.ps1</code>) and register it once in your Windows Startup folder.
+          You already have an AI agent on your machine&mdash;let it download the binaries, add Windows Startup shortcuts, wire up your tool, and run a test alert. Pick your setup and paste the prompt into a chat.
         </p>
 
-        <ol class="steps-list">
-          <li class="step-item">
-            <span class="step-num">Step 1</span>
-            <h3>Place KnockKnock.exe</h3>
-            <p>Copy <code>KnockKnock.exe</code> into <code>%LOCALAPPDATA%\Programs\Knock Knock</code> so Windows can launch it outside synced cloud folders.</p>
-          </li>
-          <li class="step-item">
-            <span class="step-num">Step 2</span>
-            <h3>Add to Windows Startup</h3>
-            <p>Press <strong>Win + R</strong>, enter <code>shell:startup</code>, and create a shortcut named <strong>Knock Knock</strong> pointing to <code>KnockKnock.exe</code>.</p>
-          </li>
-          <li class="step-item">
-            <span class="step-num">Step 3</span>
-            <h3>Launch and connect tools</h3>
-            <p>Double-click the shortcut. The orange door-knocker icon beside the clock shows Knock Knock is watching for alerts.</p>
-          </li>
-        </ol>
-
-        <div class="copyable">
-          <span class="copy">
-            <button type="button" class="copy-button" command="--copy" commandfor="install-snippet" aria-label="Copy PowerShell build and test commands">
-              <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </button>
-            <span class="tip" role="status"></span>
-          </span>
-          <pre tabindex="0"><code id="install-snippet">git clone https://github.com/shaimach/knock-knock.git
-cd knock-knock
-.\build.ps1
-.\build.ps1 -WindowTest</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="connect">
-      <div class="wrap">
-        <h2>Connect your tools</h2>
-        <p class="section-intro">
-          Apps with hooks push straight to Knock Knock with zero background process. Apps without hooks run their own small watcher and write the same JSON file.
-        </p>
-
-        <div class="tablist" role="tablist" aria-label="Integration guides">
-          <button type="button" role="tab" id="tab-agy" aria-selected="true" aria-controls="panel-agy" tabindex="0">Antigravity</button>
-          <button type="button" role="tab" id="tab-bridge" aria-selected="false" aria-controls="panel-bridge" tabindex="-1">Remote Bridge (SSH)</button>
-          <button type="button" role="tab" id="tab-codex" aria-selected="false" aria-controls="panel-codex" tabindex="-1">Codex</button>
-          <button type="button" role="tab" id="tab-cli" aria-selected="false" aria-controls="panel-cli" tabindex="-1">Scripts &amp; CLI</button>
+        <div class="tablist" role="tablist" aria-label="Installation prompts">
+          <button type="button" role="tab" id="tab-codex" aria-selected="true" aria-controls="panel-codex" tabindex="0">Codex</button>
+          <button type="button" role="tab" id="tab-agy" aria-selected="false" aria-controls="panel-agy" tabindex="-1">Antigravity</button>
+          <button type="button" role="tab" id="tab-bridge" aria-selected="false" aria-controls="panel-bridge" tabindex="-1">Remote SSH</button>
+          <button type="button" role="tab" id="tab-other" aria-selected="false" aria-controls="panel-other" tabindex="-1">Other AI / tool</button>
         </div>
 
-        <div class="tabpanel" id="panel-agy" role="tabpanel" aria-labelledby="tab-agy">
-          <p>
-            The dedicated companion repo <a href="https://github.com/shaimach/knock-knock-for-antigravity">knock-knock-for-antigravity</a> connects both <strong>local Windows</strong> and <strong>remote Linux/SSH</strong> Antigravity sessions to Knock Knock. Turn completions auto-clear on focus, <code>ask_question</code> prompts stay active until answered, and a configurable permission-prompt heuristic uses <code>delayMs</code> stateless debouncing so fast auto-approved commands never flash.
-          </p>
-          <div class="copyable">
-            <span class="copy">
-              <button type="button" class="copy-button" command="--copy" commandfor="agy-snippet" aria-label="Copy Antigravity hook install commands">
-                <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </button>
-              <span class="tip" role="status"></span>
-            </span>
-            <pre tabindex="0"><code id="agy-snippet"># On Windows (local Antigravity sessions)
-git clone https://github.com/shaimach/knock-knock-for-antigravity.git
-cd knock-knock-for-antigravity
-.\install.ps1
+        <div class="tabpanel" id="panel-codex" role="tabpanel" aria-labelledby="tab-codex">
+          <p>To install Knock Knock for Codex on Windows, paste the following prompt into Codex:</p>
+          <div class="prompt-card">
+            <div class="prompt-card-bar">
+              <span class="prompt-card-label">Codex prompt</span>
+              <span class="copy">
+                <button type="button" class="copy-prompt-btn" command="--copy" commandfor="prompt-codex">
+                  <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Copy prompt</span>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+            <pre class="prompt-text" tabindex="0"><code id="prompt-codex">Install Knock Knock and Knock Knock for Codex on my Windows machine so I get an always-on-top pulsing alert whenever Codex needs my permission:
 
-# On a remote Linux/SSH host (forwards alerts via Remote Bridge)
-./install.sh --host-label my-vps</code></pre>
+1. If KnockKnock.exe or KnockKnockForCodex.exe is already running, stop it first.
+2. Download https://github.com/shaimach/knock-knock/raw/main/KnockKnock.exe to %LOCALAPPDATA%\Programs\Knock Knock\KnockKnock.exe.
+3. Download https://github.com/shaimach/knock-knock-for-codex/raw/main/KnockKnockForCodex.exe to %LOCALAPPDATA%\Programs\Knock Knock for Codex\KnockKnockForCodex.exe.
+4. Create Windows Startup shortcuts ("Knock Knock.lnk" and "Knock Knock for Codex.lnk") in %APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup pointing to those two executables so both start automatically when I sign in.
+5. Launch both executables now and verify both processes are running.
+6. Trigger a quick test alert so I can confirm it works:
+   "%LOCALAPPDATA%\Programs\Knock Knock\KnockKnock.exe" set --id install-test --title "Knock Knock is ready" --detail "Codex watcher is running" --action "Click to dismiss" --clear-on-click</code></pre>
           </div>
-          <p>
-            See <a href="https://github.com/shaimach/knock-knock-for-antigravity">shaimach/knock-knock-for-antigravity</a> for heuristic settings and event mapping details.
+          <p class="manual-note">
+            Prefer to install manually? Follow the step-by-step instructions in the <a href="https://github.com/shaimach/knock-knock/blob/main/README.md#manual-installation">knock-knock README</a> and <a href="https://github.com/shaimach/knock-knock-for-codex/blob/main/README.md#manual-installation">knock-knock-for-codex README</a>.
+          </p>
+        </div>
+
+        <div class="tabpanel" id="panel-agy" role="tabpanel" aria-labelledby="tab-agy" hidden>
+          <p>To install Knock Knock for local Windows Antigravity, paste the following prompt into Antigravity (for Remote-SSH sessions, use the <strong>Remote SSH</strong> tab):</p>
+          <div class="prompt-card">
+            <div class="prompt-card-bar">
+              <span class="prompt-card-label">Antigravity prompt</span>
+              <span class="copy">
+                <button type="button" class="copy-prompt-btn" command="--copy" commandfor="prompt-agy">
+                  <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Copy prompt</span>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+            <pre class="prompt-text" tabindex="0"><code id="prompt-agy">Install Knock Knock and its Antigravity hook integration on my Windows machine so I get an always-on-top pulsing alert whenever Antigravity finishes a turn, asks a question, hits an error, or waits on permission:
+
+1. If KnockKnock.exe is already running, stop it first.
+2. Download https://github.com/shaimach/knock-knock/raw/main/KnockKnock.exe to %LOCALAPPDATA%\Programs\Knock Knock\KnockKnock.exe.
+3. Create a Windows Startup shortcut ("Knock Knock.lnk") in %APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup pointing to KnockKnock.exe, then launch it and verify it is running.
+4. Clone https://github.com/shaimach/knock-knock-for-antigravity.git (into a local tools or temp folder), check its README, and run .\install.ps1 to wire up Antigravity's lifecycle hooks.
+5. Trigger a quick test alert so I can confirm it works:
+   "%LOCALAPPDATA%\Programs\Knock Knock\KnockKnock.exe" set --id install-test --title "Knock Knock is ready" --detail "Antigravity hooks installed" --action "Click to dismiss" --clear-on-click</code></pre>
+          </div>
+          <p class="manual-note">
+            Prefer to install manually or tune permission-prompt heuristics? See the <a href="https://github.com/shaimach/knock-knock/blob/main/README.md#manual-installation">knock-knock README</a> and <a href="https://github.com/shaimach/knock-knock-for-antigravity">shaimach/knock-knock-for-antigravity</a>.
           </p>
         </div>
 
         <div class="tabpanel" id="panel-bridge" role="tabpanel" aria-labelledby="tab-bridge" hidden>
-          <p>
-            Enable Knock Knock's built-in loopback HTTP bridge on Windows, add one <code>RemoteForward</code> line to your SSH config, and send alerts from any Linux or macOS server with zero open firewall ports.
-          </p>
-          <div class="copyable">
-            <span class="copy">
-              <button type="button" class="copy-button" command="--copy" commandfor="bridge-snippet" aria-label="Copy Remote Bridge setup commands">
-                <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </button>
-              <span class="tip" role="status"></span>
-            </span>
-            <pre tabindex="0"><code id="bridge-snippet"># 1. On Windows: initialize loopback bridge &amp; print bearer token
-KnockKnock.exe bridge init
-KnockKnock.exe bridge token
+          <p>To forward alerts from a remote Linux or macOS host (including Remote-SSH Antigravity) to your Windows desktop over an SSH tunnel, paste the following prompt into your AI:</p>
+          <div class="prompt-card">
+            <div class="prompt-card-bar">
+              <span class="prompt-card-label">Remote SSH prompt</span>
+              <span class="copy">
+                <button type="button" class="copy-prompt-btn" command="--copy" commandfor="prompt-bridge">
+                  <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Copy prompt</span>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+            <pre class="prompt-text" tabindex="0"><code id="prompt-bridge">Set up Knock Knock's Remote Bridge so alerts from my remote Linux/macOS host (including Remote-SSH Antigravity or remote scripts) appear in Knock Knock on my Windows desktop. Read https://github.com/shaimach/knock-knock/blob/main/bridge/README.md for the exact reference, check whether you are running on Windows or the remote host, complete everything you can on this machine, and give me the exact commands for the other machine if needed:
 
-# 2. In Windows ~/.ssh/config for your remote host
-RemoteForward 127.0.0.1:47621 127.0.0.1:47621
+On Windows:
+1. Ensure KnockKnock.exe (https://github.com/shaimach/knock-knock/raw/main/KnockKnock.exe) is installed in %LOCALAPPDATA%\Programs\Knock Knock, added to Windows Startup, and initialized with `KnockKnock.exe bridge init`.
+2. Restart KnockKnock.exe, verify `KnockKnock.exe bridge status`, and read the bearer token via `KnockKnock.exe bridge token`.
+3. Add `RemoteForward 127.0.0.1:47621 127.0.0.1:47621` to my Windows ~/.ssh/config entry for the remote host.
 
-# 3. On the remote host: send alerts over the SSH tunnel
-knockknock-remote set --id build --title "Remote build finished" \
-  --detail "Tests passed (my-vps)" --process "WindowsTerminal" --clear-on-click</code></pre>
+On the remote host:
+4. Save the bearer token to ~/.config/knockknock/bridge-token (chmod 600) and install bridge/knockknock-remote from https://github.com/shaimach/knock-knock into ~/.local/bin/knockknock-remote.
+5. If I use Antigravity on this remote host, clone https://github.com/shaimach/knock-knock-for-antigravity.git and run ./install.sh.
+6. Verify the tunnel with `knockknock-remote health` and send a click-to-dismiss test alert so I can see it on Windows.</code></pre>
           </div>
-          <p>
-            Full HTTP API and Tailscale notes: <a href="https://github.com/shaimach/knock-knock/blob/main/bridge/README.md">bridge/README.md</a>.
+          <p class="manual-note">
+            Prefer to configure the bridge manually or use Tailscale? See <a href="https://github.com/shaimach/knock-knock/blob/main/bridge/README.md">bridge/README.md</a> and <a href="https://github.com/shaimach/knock-knock-for-antigravity">shaimach/knock-knock-for-antigravity</a>.
           </p>
         </div>
 
-        <div class="tabpanel" id="panel-codex" role="tabpanel" aria-labelledby="tab-codex" hidden>
-          <p>
-            Codex Desktop writes approval events to local diagnostic logs. The companion watcher in <a href="https://github.com/shaimach/knock-knock-for-codex">knock-knock-for-codex</a> polls those logs and publishes <code>codex.json</code> into <code>%LOCALAPPDATA%\KnockKnock\alerts\</code> whenever pending approvals change.
+        <div class="tabpanel" id="panel-other" role="tabpanel" aria-labelledby="tab-other" hidden>
+          <p>To install Knock Knock on Windows and connect it to another coding agent, build script, or background workflow, paste this prompt into your AI:</p>
+          <div class="prompt-card">
+            <div class="prompt-card-bar">
+              <span class="prompt-card-label">Custom integration prompt</span>
+              <span class="copy">
+                <button type="button" class="copy-prompt-btn" command="--copy" commandfor="prompt-other">
+                  <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Copy prompt</span>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+            <pre class="prompt-text" tabindex="0"><code id="prompt-other">Install Knock Knock on my Windows machine and connect it to my current workflow so I get an always-on-top pulsing alert whenever it needs my input:
+
+1. If KnockKnock.exe is already running, stop it first.
+2. Download https://github.com/shaimach/knock-knock/raw/main/KnockKnock.exe to %LOCALAPPDATA%\Programs\Knock Knock\KnockKnock.exe.
+3. Create a Windows Startup shortcut ("Knock Knock.lnk") in %APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup pointing to KnockKnock.exe, then launch it and verify it is running.
+4. Read the CLI and JSON alert protocol in https://github.com/shaimach/knock-knock/blob/main/README.md (supports `KnockKnock.exe set` / `clear`, atomic JSON files in %LOCALAPPDATA%\KnockKnock\alerts\&lt;id&gt;.json, and `delayMs` debouncing) and integrate alerts for this tool or project.
+5. Send a quick click-to-dismiss test alert with:
+   "%LOCALAPPDATA%\Programs\Knock Knock\KnockKnock.exe" set --id install-test --title "Knock Knock is ready" --detail "Click to dismiss" --clear-on-click</code></pre>
+          </div>
+          <p class="manual-note">
+            Prefer to install manually or build from source with <code>.\build.ps1</code>? See the <a href="https://github.com/shaimach/knock-knock/blob/main/README.md#manual-installation">knock-knock README</a>.
           </p>
-          <div class="copyable">
-            <span class="copy">
-              <button type="button" class="copy-button" command="--copy" commandfor="codex-snippet" aria-label="Copy sample Codex JSON alert payload">
-                <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </button>
-              <span class="tip" role="status"></span>
-            </span>
-            <pre tabindex="0"><code id="codex-snippet">{
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="under-the-hood">
+      <div class="wrap">
+        <h2>Under the hood</h2>
+        <p class="section-intro">
+          Every producer&mdash;whether a hook, background watcher, remote SSH script, or CI task&mdash;publishes alerts through the same CLI or atomic UTF-8 JSON files in <code>%LOCALAPPDATA%\KnockKnock\alerts\</code>. Because <code>KnockKnock.exe</code> targets <code>winexe</code>, CLI calls never flash a console window.
+        </p>
+
+        <div class="protocol-grid">
+          <div>
+            <h3>CLI subcommands</h3>
+            <div class="copyable">
+              <span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="cli-snippet" aria-label="Copy KnockKnock CLI examples">
+                  <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+              <pre tabindex="0"><code id="cli-snippet"># Create or update an alert
+KnockKnock.exe set --id deploy `
+  --title "Deploy waiting for approval" `
+  --detail "Production release" `
+  --action "Open Terminal" `
+  --process "WindowsTerminal" `
+  --clear-on-click
+
+# Clear one alert, a source, or all
+KnockKnock.exe clear --id deploy
+KnockKnock.exe clear --source antigravity
+KnockKnock.exe clear --all</code></pre>
+            </div>
+          </div>
+
+          <div>
+            <h3>Direct JSON alert file</h3>
+            <div class="copyable">
+              <span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="json-snippet" aria-label="Copy sample JSON alert payload">
+                  <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+              <pre tabindex="0"><code id="json-snippet">{
   "id": "codex",
   "source": "codex",
   "title": "Codex needs your permission",
@@ -1008,38 +1189,7 @@ knockknock-remote set --id build --title "Remote build finished" \
   "ownerPid": 12345,
   "priority": 10
 }</code></pre>
-          </div>
-          <p>
-            Full integration specification: <a href="https://github.com/shaimach/knock-knock/blob/main/docs/CODEX_INTEGRATION.md">docs/CODEX_INTEGRATION.md</a>.
-          </p>
-        </div>
-
-        <div class="tabpanel" id="panel-cli" role="tabpanel" aria-labelledby="tab-cli" hidden>
-          <p>
-            Trigger alerts from any PowerShell script, build task, or scheduled job with the built-in CLI subcommands. Because <code>KnockKnock.exe</code> targets <code>winexe</code>, calling it never flashes a console window.
-          </p>
-          <div class="copyable">
-            <span class="copy">
-              <button type="button" class="copy-button" command="--copy" commandfor="cli-snippet" aria-label="Copy KnockKnock CLI examples">
-                <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </button>
-              <span class="tip" role="status"></span>
-            </span>
-            <pre tabindex="0"><code id="cli-snippet"># Create or update an alert
-KnockKnock.exe set --id deploy --title "Deploy waiting for approval" `
-  --detail "Production release" --action "Open Terminal" `
-  --process "WindowsTerminal" --clear-on-click
-
-# Clear a single alert, a whole source, or everything
-KnockKnock.exe clear --id deploy
-KnockKnock.exe clear --source antigravity
-KnockKnock.exe clear --all</code></pre>
+            </div>
           </div>
         </div>
 
@@ -1087,6 +1237,14 @@ KnockKnock.exe clear --all</code></pre>
             </tbody>
           </table>
         </div>
+
+        <ul class="doc-links" aria-label="Detailed manual installation and protocol documentation">
+          <li><a href="https://github.com/shaimach/knock-knock/blob/main/README.md#manual-installation">Manual installation &amp; build guide</a></li>
+          <li><a href="https://github.com/shaimach/knock-knock/blob/main/bridge/README.md">Remote Bridge HTTP API &amp; SSH guide</a></li>
+          <li><a href="https://github.com/shaimach/knock-knock-for-codex/blob/main/README.md#manual-installation">Codex watcher manual install</a></li>
+          <li><a href="https://github.com/shaimach/knock-knock/blob/main/docs/CODEX_INTEGRATION.md">Codex integration spec</a></li>
+          <li><a href="https://github.com/shaimach/knock-knock-for-antigravity">Antigravity hooks repo</a></li>
+        </ul>
       </div>
     </section>
   </main>

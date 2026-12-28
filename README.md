@@ -1,22 +1,28 @@
 # Knock Knock
 
-**Documentation & interactive preview:** [knockknock.machnes.org](https://knockknock.machnes.org)
+**One-prompt AI install & interactive preview:** [knockknock.machnes.org](https://knockknock.machnes.org/#install)
 
-A lightweight, always-on-top, pulsing Windows alert window for AI agents and background tools that need your attention.
+**Knock Knock** is a lightweight Windows system-tray utility that makes sure you never miss an AI agent or background tool waiting on your input. Whenever one or more tools need your attention—an approval prompt, a question, an error, or a finished turn—Knock Knock shows a single bold, always-on-top, pulsing orange-to-yellow alert window on your active monitor **without stealing keyboard focus** while you keep typing in another app.
 
-Knock Knock separates **alert presentation** from **app-specific detection**:
-- **`KnockKnock.exe`** runs in the Windows system tray, watches `%LOCALAPPDATA%\KnockKnock\alerts\`, optionally runs an authenticated loopback HTTP bridge (`127.0.0.1:47621`), and displays a single bold, non-activating, pulsing orange-to-yellow window whenever one or more alerts are active.
-- **Any local or remote app, hook, watcher, or script** can add, update, defer (`delayMs`), or clear alerts by calling `KnockKnock.exe set` / `clear`, writing atomic JSON files directly, or sending alerts over SSH `RemoteForward` / Tailscale via [bridge/knockknock-remote](bridge/README.md).
+- **Unobtrusive when quiet, impossible to miss when needed:** While nothing needs you, Knock Knock stays completely hidden in the system tray. As soon as an alert arrives, the pulsing window appears on top of every window (even full-screen browsers or editors) without interrupting your cursor or active window.
+- **One click to jump straight in:** Clicking an alert row activates and brings its target window forward (for example, Codex Desktop, Antigravity, or Windows Terminal). Clicking the `×` button on any row dismisses that alert immediately.
+- **Self-healing alerts:** Alerts automatically clean themselves up when resolved, when you switch back to an informational app (`clearOnFocus`), if a background watcher crashes (`ownerPid`), or silently before ever appearing if a short grace delay (`delayMs`) is cleared in time.
+- **Decoupled architecture:** Knock Knock separates **alert presentation** from **app-specific detection**:
+  - **`KnockKnock.exe`** runs in the Windows system tray, watches `%LOCALAPPDATA%\KnockKnock\alerts\`, and optionally runs an authenticated loopback HTTP bridge (`127.0.0.1:47621`) so remote Linux/macOS SSH sessions can alert your Windows laptop with no firewall changes.
+  - **Any local or remote app, hook, watcher, or script** can add, update, defer (`delayMs`), or clear alerts via `KnockKnock.exe set` / `clear`, atomic JSON files, or [bridge/knockknock-remote](bridge/README.md).
 
-Clicking an alert row brings its target app forward without stealing focus when the window appears. Clicking the `×` button on any row dismisses that alert immediately.
+## Manual installation
 
-## Start automatically on Windows
+> **Using Codex or Antigravity?** Paste the ready-made install prompt from [knockknock.machnes.org/#install](https://knockknock.machnes.org/#install) and let your AI handle the steps below automatically.
 
-1. Copy `KnockKnock.exe` into `%LOCALAPPDATA%\Programs\Knock Knock`.
+Knock Knock itself is a single zero-dependency Windows executable (`KnockKnock.exe`, compiled against built-in .NET Framework 4.x). Once running in the system tray, it watches `%LOCALAPPDATA%\KnockKnock\alerts\` and displays the pulsing alert window whenever any connected tool (such as Codex, Antigravity, a remote SSH session, or your own script) publishes an alert.
+
+1. Download [`KnockKnock.exe`](https://github.com/shaimach/knock-knock/raw/main/KnockKnock.exe) (or build it from source with `.\build.ps1`) and place it in `%LOCALAPPDATA%\Programs\Knock Knock\KnockKnock.exe`.
 2. Press **Win + R**, enter `shell:startup`, and create a shortcut named **Knock Knock** pointing to `%LOCALAPPDATA%\Programs\Knock Knock\KnockKnock.exe`.
 3. Double-click the shortcut to start it now. The orange door-knocker icon beside the clock shows that Knock Knock is watching.
+4. Connect your tools—see [Codex](#integrating-codex-knock-knock-for-codex), [Antigravity](#integrating-antigravity-knock-knock-for-antigravity), [Remote Bridge](#remote-bridge-linux--macos--ssh--tailscale), or the [CLI commands](#cli-commands) below.
 
-To quit, right-click the tray icon and choose **Exit Knock Knock**.
+To quit, right-click the tray icon and choose **Exit Knock Knock**. To update, exit it from the tray menu, replace `KnockKnock.exe`, and launch the shortcut again.
 
 ## Connecting apps to Knock Knock
 
