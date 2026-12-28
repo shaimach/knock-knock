@@ -104,10 +104,14 @@ function Invoke-Cli([string[]]$cliArgs) {
 
 $alertsDir = Join-Path ([IO.Path]::GetTempPath()) ("kk-e2e-" + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $alertsDir | Out-Null
+$bridgePort = 47691
+$bridgeToken = "e2e-test-token-" + [guid]::NewGuid().ToString('N')
+$bridgeHeaders = @{ Authorization = "Bearer $bridgeToken" }
+$bridgeBase = "http://127.0.0.1:$bridgePort"
 $daemon = $null
 try {
     $fgBefore = [E2EWin32]::GetForegroundWindow()
-    $daemon = Start-Process -FilePath $exe -ArgumentList @('--dir', $alertsDir) -PassThru
+    $daemon = Start-Process -FilePath $exe -ArgumentList @('--dir', $alertsDir, '--bridge-port', $bridgePort.ToString(), '--bridge-token', $bridgeToken) -PassThru
     Start-Sleep -Milliseconds 700
 
     # 1. Push a Codex alert via CLI and confirm the live daemon displays it without stealing focus
@@ -156,7 +160,25 @@ try {
     Invoke-Cli @('clear', '--dir', $alertsDir, '--all') | Out-Null
     Wait-ForWindow 'Antigravity has a message' $false | Out-Null
 
-    Write-Output "E2E passed: live daemon, CLI set/list/clear, multi-alert, focus preservation, and ownerPid pruning verified."
+    # 7. Verify live loopback HTTP bridge (deferred cancel + immediate push + clear)
+    $health = Invoke-RestMethod -Uri "$bridgeBase/health" -Method Get
+    if ($health.status -ne 'ok') { throw "Bridge health check failed" }
+
+    $deferredBody = '{"id":"remote-defer","source":"bridge-e2e","title":"Deferred should cancel","delayMs":4000,"priority":9}'
+    Invoke-RestMethod -Uri "$bridgeBase/alerts/remote-defer" -Method Put -Headers $bridgeHeaders -ContentType 'application/json' -Body $deferredBody | Out-Null
+    Start-Sleep -Milliseconds 300
+    if ([E2EWin32]::FindByTitle('Deferred should cancel') -ne [IntPtr]::Zero) {
+        throw "Deferred alert appeared prematurely before delayMs elapsed"
+    }
+    Invoke-RestMethod -Uri "$bridgeBase/alerts/remote-defer" -Method Delete -Headers $bridgeHeaders | Out-Null
+
+    $remoteBody = '{"id":"remote-live","source":"bridge-e2e","title":"Remote build finished","detail":"mach-0","actionLabel":"Open Terminal","priority":6}'
+    Invoke-RestMethod -Uri "$bridgeBase/alerts/remote-live" -Method Put -Headers $bridgeHeaders -ContentType 'application/json' -Body $remoteBody | Out-Null
+    Wait-ForWindow 'Remote build finished' $true | Out-Null
+    Invoke-RestMethod -Uri "$bridgeBase/alerts/remote-live" -Method Delete -Headers $bridgeHeaders | Out-Null
+    Wait-ForWindow 'Remote build finished' $false | Out-Null
+
+    Write-Output "E2E passed: live daemon, CLI set/list/clear, multi-alert, focus preservation, ownerPid pruning, deferred alerts, and loopback HTTP bridge verified."
 } finally {
     if ($daemon -and !$daemon.HasExited) {
         Stop-Process -Id $daemon.Id -Force -ErrorAction SilentlyContinue

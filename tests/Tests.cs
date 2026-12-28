@@ -5,7 +5,9 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
+using System.Net;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -106,6 +108,24 @@ namespace KnockKnock
                 Check(loaded.Count == 2, "Alert with dead ownerPid should have been filtered");
                 Check(!File.Exists(store.PathForId("orphan")), "Orphan alert file should have been pruned");
 
+                // Test deferred alerts (delayMs / notBeforeUtc).
+                var deferred = new AlertItem
+                {
+                    Id = "deferred-1",
+                    Source = "antigravity",
+                    Title = "Maybe waiting",
+                    DelayMs = 5000,
+                    UpdatedAtUtc = now.ToString("O", CultureInfo.InvariantCulture)
+                };
+                store.Set(deferred);
+                Check(store.LoadActive(now, AlertStore.IsProcessAlive, false, false).Count == 2,
+                    "Deferred alert should be hidden before notBeforeUtc");
+                Check(store.LoadActive(now, AlertStore.IsProcessAlive, false, true).Count == 3,
+                    "Deferred alert should be visible when includeDeferred=true");
+                Check(store.LoadActive(now.AddSeconds(6), AlertStore.IsProcessAlive, false, false).Count == 3,
+                    "Deferred alert should become active after notBeforeUtc");
+                Check(store.ClearById("deferred-1"), "Deferred alert should be clearable before showing");
+
                 // Test clear by source and clear all.
                 Check(store.ClearBySource("antigravity") == 1, "ClearBySource should remove 1 antigravity alert");
                 Check(store.LoadActive(now, AlertStore.IsProcessAlive, false).Count == 1, "Only codex should remain");
@@ -173,6 +193,154 @@ namespace KnockKnock
                 stdout = new StringWriter();
                 Cli.Run(new[] { "list", "--dir", dir }, TextReader.Null, stdout, stderr);
                 Check(!stdout.ToString().Contains("Antigravity"), "Antigravity alert should be cleared by source");
+
+                // Bridge config CLI commands
+                string cfgPath = Path.Combine(dir, "bridge.json");
+                stdout = new StringWriter();
+                stderr = new StringWriter();
+                code = Cli.Run(new[] { "bridge", "init", "--config", cfgPath, "--port", "47629" }, TextReader.Null, stdout, stderr);
+                Check(code == 0, "CLI bridge init failed: " + stderr.ToString());
+                Check(File.Exists(cfgPath), "bridge.json should exist after bridge init");
+
+                stdout = new StringWriter();
+                code = Cli.Run(new[] { "bridge", "token", "--config", cfgPath }, TextReader.Null, stdout, stderr);
+                Check(code == 0 && stdout.ToString().Trim().Length >= 32, "CLI bridge token should output generated token");
+
+                stdout = new StringWriter();
+                code = Cli.Run(new[] { "bridge", "disable", "--config", cfgPath }, TextReader.Null, stdout, stderr);
+                Check(code == 0, "CLI bridge disable failed");
+                BridgeConfig disabledCfg = BridgeConfigStore.Load(cfgPath);
+                Check(disabledCfg != null && !disabledCfg.Enabled && disabledCfg.Port == 47629,
+                    "Bridge config should persist disabled state and port");
+            }
+            finally
+            {
+                if (Directory.Exists(dir)) Directory.Delete(dir, true);
+            }
+        }
+
+        private static HttpWebResponse SendHttp(string url, string method, string token, string jsonBody, out int statusCode, out string responseBody)
+        {
+            var req = (HttpWebRequest)WebRequest.Create(url);
+            req.Method = method;
+            req.Timeout = 3000;
+            req.ReadWriteTimeout = 3000;
+            req.KeepAlive = false;
+            if (!String.IsNullOrEmpty(token))
+                req.Headers["Authorization"] = "Bearer " + token;
+            if (jsonBody != null)
+            {
+                byte[] data = Encoding.UTF8.GetBytes(jsonBody);
+                req.ContentType = "application/json; charset=utf-8";
+                req.ContentLength = data.Length;
+                using (Stream s = req.GetRequestStream())
+                {
+                    s.Write(data, 0, data.Length);
+                }
+            }
+            try
+            {
+                var resp = (HttpWebResponse)req.GetResponse();
+                statusCode = (int)resp.StatusCode;
+                using (var reader = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
+                {
+                    responseBody = reader.ReadToEnd();
+                }
+                return resp;
+            }
+            catch (WebException ex)
+            {
+                var resp = ex.Response as HttpWebResponse;
+                if (resp == null) throw;
+                statusCode = (int)resp.StatusCode;
+                using (var reader = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
+                {
+                    responseBody = reader.ReadToEnd();
+                }
+                return resp;
+            }
+        }
+
+        private static void BridgeHttp()
+        {
+            string dir = Path.Combine(Path.GetTempPath(), "kk-bridge-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                var store = new AlertStore(dir);
+                int notifications = 0;
+                const string token = "test-secret-token-1234567890abcdef";
+                using (var server = new BridgeServer(store, "127.0.0.1", 0, token, delegate { Interlocked.Increment(ref notifications); }))
+                {
+                    Check(server.TryStart(), "BridgeServer failed to start: " + server.LastError);
+                    Check(server.ListeningPort > 0, "BridgeServer must bind an ephemeral port");
+                    string baseUrl = "http://127.0.0.1:" + server.ListeningPort.ToString(CultureInfo.InvariantCulture);
+
+                    int status;
+                    string body;
+
+                    // Health endpoint works without auth
+                    using (SendHttp(baseUrl + "/health", "GET", null, null, out status, out body))
+                    {
+                        Check(status == 200 && body.Contains("\"ok\""), "GET /health should return 200 ok");
+                    }
+
+                    // Alerts require bearer token
+                    using (SendHttp(baseUrl + "/alerts", "GET", null, null, out status, out body))
+                    {
+                        Check(status == 401, "GET /alerts without token must return 401, got " + status);
+                    }
+                    using (SendHttp(baseUrl + "/alerts", "GET", "wrong-token", null, out status, out body))
+                    {
+                        Check(status == 401, "GET /alerts with wrong token must return 401, got " + status);
+                    }
+
+                    // PUT remote alert
+                    string payload = "{\"id\":\"remote-1\",\"source\":\"antigravity-remote\",\"title\":\"Remote ready\",\"detail\":\"mach-0\",\"delayMs\":0,\"priority\":5}";
+                    using (SendHttp(baseUrl + "/alerts/remote-1", "PUT", token, payload, out status, out body))
+                    {
+                        Check(status == 200 && body.Contains("remote-1"), "PUT /alerts/remote-1 failed: " + status + " " + body);
+                    }
+                    Check(notifications >= 1, "Bridge PUT should trigger change callback");
+
+                    // PUT deferred alert
+                    string deferredPayload = "{\"id\":\"remote-delay\",\"source\":\"antigravity-remote\",\"title\":\"Pending approval\",\"delayMs\":60000,\"priority\":9}";
+                    using (SendHttp(baseUrl + "/alerts", "POST", token, deferredPayload, out status, out body))
+                    {
+                        Check(status == 200, "POST /alerts deferred failed: " + status + " " + body);
+                    }
+
+                    // GET active excludes deferred by default, includes with includeDeferred=1
+                    using (SendHttp(baseUrl + "/alerts", "GET", token, null, out status, out body))
+                    {
+                        Check(status == 200 && body.Contains("remote-1") && !body.Contains("remote-delay"),
+                            "GET /alerts should return immediate alert only");
+                    }
+                    using (SendHttp(baseUrl + "/alerts?includeDeferred=1", "GET", token, null, out status, out body))
+                    {
+                        Check(status == 200 && body.Contains("remote-1") && body.Contains("remote-delay"),
+                            "GET /alerts?includeDeferred=1 should include deferred alert");
+                    }
+
+                    // Path traversal rejected
+                    using (SendHttp(baseUrl + "/alerts/..%2Fevil", "PUT", token, "{\"title\":\"Bad\"}", out status, out body))
+                    {
+                        Check(status == 400, "Path traversal alert id must return 400, got " + status);
+                    }
+
+                    // DELETE by id clears deferred alert
+                    using (SendHttp(baseUrl + "/alerts/remote-delay", "DELETE", token, null, out status, out body))
+                    {
+                        Check(status == 200 && body.Contains("\"removed\":true"), "DELETE deferred alert failed: " + body);
+                    }
+
+                    // DELETE by source clears remaining remote alert
+                    using (SendHttp(baseUrl + "/alerts?source=antigravity-remote", "DELETE", token, null, out status, out body))
+                    {
+                        Check(status == 200 && body.Contains("\"removed\":1"), "DELETE by source failed: " + body);
+                    }
+                    Check(store.LoadActive(DateTimeOffset.UtcNow, AlertStore.IsProcessAlive, false, true).Count == 0,
+                        "Store should be empty after bridge DELETE by source");
+                }
             }
             finally
             {
@@ -318,6 +486,7 @@ namespace KnockKnock
 
             StoreAndJson();
             CliCommands();
+            BridgeHttp();
             if (runWindow) WindowUi(screenshotDir);
 
             Console.WriteLine("Passed " + checks + " checks.");

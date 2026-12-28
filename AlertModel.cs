@@ -76,6 +76,12 @@ namespace KnockKnock
         [DataMember(Name = "ttlSeconds", EmitDefaultValue = false)]
         public int TtlSeconds { get; set; }
 
+        [DataMember(Name = "delayMs", EmitDefaultValue = false)]
+        public int DelayMs { get; set; }
+
+        [DataMember(Name = "notBeforeUtc", EmitDefaultValue = false)]
+        public string NotBeforeUtc { get; set; }
+
         [DataMember(Name = "priority", EmitDefaultValue = false)]
         public int Priority { get; set; }
 
@@ -97,6 +103,18 @@ namespace KnockKnock
             DateTimeOffset dt;
             if (!String.IsNullOrEmpty(UpdatedAtUtc) &&
                 DateTimeOffset.TryParse(UpdatedAtUtc, CultureInfo.InvariantCulture,
+                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out dt))
+            {
+                return dt;
+            }
+            return DateTimeOffset.MinValue;
+        }
+
+        public DateTimeOffset ParsedNotBeforeUtc()
+        {
+            DateTimeOffset dt;
+            if (!String.IsNullOrEmpty(NotBeforeUtc) &&
+                DateTimeOffset.TryParse(NotBeforeUtc, CultureInfo.InvariantCulture,
                     DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out dt))
             {
                 return dt;
@@ -231,8 +249,18 @@ namespace KnockKnock
                 throw new ArgumentException("Invalid alert id '" + item.Id + "'. Use 1-128 chars of [A-Za-z0-9._-].", "item");
             if (String.IsNullOrWhiteSpace(item.Title))
                 throw new ArgumentException("Alert title is required.", "item");
+
+            DateTimeOffset nowUtc = DateTimeOffset.UtcNow;
             if (String.IsNullOrWhiteSpace(item.UpdatedAtUtc))
-                item.UpdatedAtUtc = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture);
+                item.UpdatedAtUtc = nowUtc.ToString("O", CultureInfo.InvariantCulture);
+
+            if (item.DelayMs > 0 && String.IsNullOrWhiteSpace(item.NotBeforeUtc))
+            {
+                DateTimeOffset anchor = item.ParsedUpdatedAtUtc();
+                if (anchor == DateTimeOffset.MinValue) anchor = nowUtc;
+                item.NotBeforeUtc = anchor.AddMilliseconds(item.DelayMs).ToString("O", CultureInfo.InvariantCulture);
+            }
+            item.DelayMs = 0;
 
             EnsureDirectory();
             string target = PathForId(item.Id);
@@ -295,6 +323,11 @@ namespace KnockKnock
 
         public List<AlertItem> LoadActive(DateTimeOffset nowUtc, Func<int, bool> isPidAlive, bool pruneStale)
         {
+            return LoadActive(nowUtc, isPidAlive, pruneStale, false);
+        }
+
+        public List<AlertItem> LoadActive(DateTimeOffset nowUtc, Func<int, bool> isPidAlive, bool pruneStale, bool includeDeferred)
+        {
             var result = new List<AlertItem>();
             if (!Directory.Exists(AlertsDirectory)) return result;
 
@@ -325,6 +358,13 @@ namespace KnockKnock
                 {
                     if (pruneStale) TryDeleteFile(path);
                     continue;
+                }
+
+                if (!includeDeferred)
+                {
+                    DateTimeOffset notBefore = item.ParsedNotBeforeUtc();
+                    if (notBefore != DateTimeOffset.MinValue && notBefore > nowUtc)
+                        continue;
                 }
 
                 result.Add(item);

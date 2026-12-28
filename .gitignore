@@ -7,3 +7,5 @@ bin/
 obj/
 test-output/
 screenshots/
+__pycache__/
+*.py[cod]

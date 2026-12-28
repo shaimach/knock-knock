@@ -3,11 +3,12 @@ $ErrorActionPreference = 'Stop'
 
 $csc = Join-Path $env:SystemRoot 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $out = Join-Path $PSScriptRoot 'KnockKnock.exe'
-$sources = @('AlertModel.cs', 'WindowActivator.cs', 'IndicatorForm.cs', 'Program.cs') | ForEach-Object { Join-Path $PSScriptRoot $_ }
+$sources = @('AlertModel.cs', 'BridgeServer.cs', 'WindowActivator.cs', 'IndicatorForm.cs', 'Program.cs') | ForEach-Object { Join-Path $PSScriptRoot $_ }
 $options = @(
     '/nologo',
     '/optimize+',
     '/warnaserror+',
+    '/r:System.dll',
     '/r:System.Windows.Forms.dll',
     '/r:System.Drawing.dll',
     '/r:System.Runtime.Serialization.dll',

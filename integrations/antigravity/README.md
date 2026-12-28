@@ -1,4 +1,10 @@
-# Antigravity Integration for Knock Knock
+# Antigravity Integration for Knock Knock (Legacy Local Helper)
+
+> **Moved:** The full Antigravity integration now lives in its dedicated companion repository: **[shaimach/knock-knock-for-antigravity](https://github.com/shaimach/knock-knock-for-antigravity)**.
+>
+> `knock-knock-for-antigravity` supports both **local Windows** and **remote Linux/SSH** Antigravity sessions (via the Knock Knock Remote Bridge) and adds configurable **permission-prompt heuristics** with stateless `delayMs` debouncing.
+
+The legacy Windows-only helper in this folder remains here for reference.
 
 Connects Google Antigravity global lifecycle hooks (`~/.gemini/config/hooks.json`) directly to **Knock Knock** with zero background daemon.
 

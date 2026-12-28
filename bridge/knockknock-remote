@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""Generic remote CLI client for the Knock Knock loopback/Tailscale HTTP bridge.
+
+Zero external dependencies (Python 3 stdlib only). Works on Linux, macOS, WSL,
+and Windows. Mirrors `KnockKnock.exe set|clear|list` over HTTP with Bearer auth.
+
+Configuration resolution (highest precedence first):
+  1. CLI flags: --url, --token, --token-file, --timeout
+  2. Environment: KNOCK_KNOCK_BRIDGE_URL, KNOCK_KNOCK_BRIDGE_TOKEN,
+                  KNOCK_KNOCK_BRIDGE_TOKEN_FILE
+  3. Config files:
+       ~/.config/knockknock/bridge.env   (KEY=VALUE lines)
+       ~/.config/knockknock/bridge-token (raw token file, mode 0600)
+  4. Default URL: http://127.0.0.1:47621
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+DEFAULT_URL = "http://127.0.0.1:47621"
+DEFAULT_TIMEOUT = 1.5
+CONFIG_DIR = Path.home() / ".config" / "knockknock"
+DEFAULT_ENV_FILE = CONFIG_DIR / "bridge.env"
+DEFAULT_TOKEN_FILE = CONFIG_DIR / "bridge-token"
+
+
+def _load_env_file(path: Path) -> dict[str, str]:
+    values: dict[str, str] = {}
+    if not path.is_file():
+        return values
+    try:
+        for raw_line in path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip()
+            if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
+                val = val[1:-1]
+            values[key] = val
+    except OSError:
+        pass
+    return values
+
+
+def resolve_connection(
+    *,
+    url: str | None = None,
+    token: str | None = None,
+    token_file: str | None = None,
+    env_file: Path = DEFAULT_ENV_FILE,
+    default_token_file: Path = DEFAULT_TOKEN_FILE,
+) -> tuple[str, str | None]:
+    file_env = _load_env_file(env_file)
+
+    resolved_url = (
+        url
+        or os.environ.get("KNOCK_KNOCK_BRIDGE_URL")
+        or file_env.get("KNOCK_KNOCK_BRIDGE_URL")
+        or DEFAULT_URL
+    ).rstrip("/")
+
+    resolved_token = (
+        token
+        or os.environ.get("KNOCK_KNOCK_BRIDGE_TOKEN")
+        or file_env.get("KNOCK_KNOCK_BRIDGE_TOKEN")
+    )
+
+    if not resolved_token:
+        tf = (
+            token_file
+            or os.environ.get("KNOCK_KNOCK_BRIDGE_TOKEN_FILE")
+            or file_env.get("KNOCK_KNOCK_BRIDGE_TOKEN_FILE")
+            or str(default_token_file)
+        )
+        tpath = Path(tf).expanduser()
+        if tpath.is_file():
+            try:
+                resolved_token = tpath.read_text(encoding="utf-8").strip()
+            except OSError:
+                resolved_token = None
+
+    return resolved_url, resolved_token
+
+
+def bridge_request(
+    *,
+    base_url: str,
+    method: str,
+    path: str,
+    token: str | None = None,
+    payload: dict[str, Any] | None = None,
+    timeout: float = DEFAULT_TIMEOUT,
+) -> tuple[int, str]:
+    full_url = base_url.rstrip("/") + path
+    headers = {"Accept": "application/json"}
+    data: bytes | None = None
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    if payload is not None:
+        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        headers["Content-Type"] = "application/json; charset=utf-8"
+
+    req = urllib.request.Request(full_url, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace") if exc.fp else ""
+        return exc.code, body
+
+
+def _build_alert_from_args(args: argparse.Namespace) -> dict[str, Any]:
+    if args.stdin_json:
+        raw = sys.stdin.read()
+        obj = json.loads(raw)
+        if not isinstance(obj, dict):
+            raise ValueError("stdin JSON must be an object")
+        return obj
+
+    if not args.id or not args.title:
+        raise ValueError("--id and --title are required unless --stdin-json is used")
+
+    item: dict[str, Any] = {"id": args.id, "title": args.title}
+    if args.source:
+        item["source"] = args.source
+    if args.detail:
+        item["detail"] = args.detail
+    if args.action:
+        item["actionLabel"] = args.action
+    if args.clear_on_focus:
+        item["clearOnFocus"] = True
+    if args.clear_on_click:
+        item["clearOnClick"] = True
+    if args.ttl:
+        item["ttlSeconds"] = args.ttl
+    if args.delay_ms:
+        item["delayMs"] = args.delay_ms
+    if args.not_before:
+        item["notBeforeUtc"] = args.not_before
+    if args.priority:
+        item["priority"] = args.priority
+
+    activate: dict[str, Any] = {}
+    if args.aumid:
+        activate["aumid"] = args.aumid
+    if args.package_family:
+        activate["packageFamily"] = args.package_family
+    if args.process:
+        procs = [p.strip() for p in args.process.split(",") if p.strip()]
+        if procs:
+            activate["processNames"] = procs
+    if args.window_title:
+        activate["windowTitleContains"] = args.window_title
+    if activate:
+        item["activate"] = activate
+    return item
+
+
+def build_parser() -> argparse.ArgumentParser:
+    def _add_common(p: argparse.ArgumentParser, use_suppress: bool) -> None:
+        d = argparse.SUPPRESS if use_suppress else None
+        p.add_argument("--url", default=d, help=f"Bridge base URL (default: {DEFAULT_URL})")
+        p.add_argument("--token", default=d, help="Bearer token (prefer --token-file or env)")
+        p.add_argument("--token-file", default=d, help="Path to bearer token file")
+        p.add_argument(
+            "--timeout",
+            type=float,
+            default=argparse.SUPPRESS if use_suppress else DEFAULT_TIMEOUT,
+            help="HTTP timeout in seconds",
+        )
+        p.add_argument(
+            "--fail-open",
+            action="store_true",
+            default=argparse.SUPPRESS if use_suppress else False,
+            help="Exit 0 silently on network/auth errors",
+        )
+
+    sub_common = argparse.ArgumentParser(add_help=False)
+    _add_common(sub_common, use_suppress=True)
+
+    parser = argparse.ArgumentParser(
+        prog="knockknock-remote",
+        description="Send or clear Knock Knock alerts over the remote HTTP bridge.",
+    )
+    _add_common(parser, use_suppress=False)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("health", parents=[sub_common], help="Check bridge /health endpoint")
+
+    p_set = sub.add_parser("set", parents=[sub_common], help="Create or update a remote alert")
+    p_set.add_argument("--stdin-json", action="store_true", help="Read alert JSON from stdin")
+    p_set.add_argument("--id", default=None, help="Unique alert ID")
+    p_set.add_argument("--source", default=None, help="Producer source label")
+    p_set.add_argument("--title", default=None, help="Primary alert heading")
+    p_set.add_argument("--detail", default=None, help="Secondary status text")
+    p_set.add_argument("--action", default=None, help="Action label")
+    p_set.add_argument("--aumid", default=None, help="Target Windows AUMID")
+    p_set.add_argument("--package-family", default=None, help="Target Windows Package Family Name")
+    p_set.add_argument("--process", default=None, help="Comma-separated target Windows process names")
+    p_set.add_argument("--window-title", default=None, help="Target window title substring")
+    p_set.add_argument("--clear-on-focus", action="store_true", help="Clear alert when target app gains focus")
+    p_set.add_argument("--clear-on-click", action="store_true", help="Clear alert when clicked")
+    p_set.add_argument("--ttl", type=int, default=0, help="Expiry in seconds")
+    p_set.add_argument("--delay-ms", type=int, default=0, help="Defer display by N milliseconds")
+    p_set.add_argument("--not-before", default=None, help="ISO-8601 UTC timestamp before which alert stays hidden")
+    p_set.add_argument("--priority", type=int, default=0, help="Sort priority (higher appears first)")
+
+    p_clear = sub.add_parser("clear", parents=[sub_common], help="Clear remote alert(s)")
+    p_clear.add_argument("--id", default=None, help="Clear a single alert by ID")
+    p_clear.add_argument("--source", default=None, help="Clear all alerts from a source")
+    p_clear.add_argument("--all", action="store_true", help="Clear all alerts")
+
+    p_list = sub.add_parser("list", parents=[sub_common], help="List active alerts as JSON")
+    p_list.add_argument("--include-deferred", action="store_true", help="Include pending delayed alerts")
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    base_url, token = resolve_connection(url=args.url, token=args.token, token_file=args.token_file)
+
+    try:
+        if args.command == "health":
+            status, body = bridge_request(base_url=base_url, method="GET", path="/health", timeout=args.timeout)
+            if status != 200:
+                raise RuntimeError(f"HTTP {status}: {body}")
+            sys.stdout.write(body + "\n")
+            return 0
+
+        if not token:
+            raise RuntimeError(
+                f"No bridge token found. Set KNOCK_KNOCK_BRIDGE_TOKEN or create {DEFAULT_TOKEN_FILE} (mode 0600)."
+            )
+
+        if args.command == "set":
+            item = _build_alert_from_args(args)
+            alert_id = item.get("id")
+            path = f"/alerts/{urllib.parse.quote(str(alert_id), safe='')}" if alert_id else "/alerts"
+            status, body = bridge_request(
+                base_url=base_url, method="PUT", path=path, token=token, payload=item, timeout=args.timeout
+            )
+            if status != 200:
+                raise RuntimeError(f"HTTP {status}: {body}")
+            return 0
+
+        if args.command == "clear":
+            if args.all:
+                path = "/alerts"
+            elif args.source:
+                path = "/alerts?" + urllib.parse.urlencode({"source": args.source})
+            elif args.id:
+                path = "/alerts/" + urllib.parse.quote(args.id, safe="")
+            else:
+                raise ValueError("Specify --id <id>, --source <source>, or --all.")
+            status, body = bridge_request(
+                base_url=base_url, method="DELETE", path=path, token=token, timeout=args.timeout
+            )
+            if status != 200:
+                raise RuntimeError(f"HTTP {status}: {body}")
+            return 0
+
+        if args.command == "list":
+            path = "/alerts?includeDeferred=1" if args.include_deferred else "/alerts"
+            status, body = bridge_request(
+                base_url=base_url, method="GET", path=path, token=token, timeout=args.timeout
+            )
+            if status != 200:
+                raise RuntimeError(f"HTTP {status}: {body}")
+            sys.stdout.write(body + "\n")
+            return 0
+
+        raise ValueError(f"Unknown command: {args.command}")
+    except Exception as exc:
+        if args.fail_open:
+            return 0
+        sys.stderr.write(f"knockknock-remote error: {exc}\n")
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

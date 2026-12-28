@@ -772,15 +772,15 @@
 
     <section class="section" id="how-it-works">
       <div class="wrap">
-        <h2>One pulsing window, any producer</h2>
+        <h2>One pulsing window, any producer — local or remote</h2>
         <p class="section-intro">
-          Knock Knock owns only the alert window and tray icon. Every app connects through a single local alert folder or CLI command, so updates to one tool never break the rest.
+          Knock Knock owns only the alert window, tray icon, and an optional loopback HTTP bridge. Every local or remote SSH tool connects through the same simple JSON alert schema, so updates to one tool never break the rest.
         </p>
 
         <div class="arch-grid">
           <div class="diagram-frame">
-            <svg role="img" viewBox="0 0 580 270" xmlns="http://www.w3.org/2000/svg">
-              <title>Push hooks and pull watchers write JSON alert files into the local Knock Knock folder, which drives the always-on-top pulsing window.</title>
+            <svg role="img" viewBox="0 0 580 310" xmlns="http://www.w3.org/2000/svg">
+              <title>Local hooks, watchers, scripts, and remote SSH hosts via the loopback bridge all write the same JSON alerts that drive the always-on-top pulsing window.</title>
               <defs>
                 <linearGradient id="kkTile" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#f55e27"/>
@@ -789,42 +789,48 @@
               </defs>
 
               <!-- Producers -->
-              <rect x="8" y="20" width="184" height="62" rx="8" fill="#faf9f6" stroke="#1a1712" stroke-width="2"/>
-              <text x="22" y="45" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a1712">Antigravity hooks</text>
-              <text x="22" y="65" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#57524a">Stop &amp; ask_question</text>
+              <rect x="8" y="14" width="184" height="58" rx="8" fill="#faf9f6" stroke="#1a1712" stroke-width="2"/>
+              <text x="22" y="38" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a1712">Antigravity hooks</text>
+              <text x="22" y="57" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#57524a">Local + SSH heuristics</text>
 
-              <rect x="8" y="104" width="184" height="62" rx="8" fill="#faf9f6" stroke="#1a1712" stroke-width="2"/>
-              <text x="22" y="129" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a1712">Codex watcher</text>
-              <text x="22" y="149" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#57524a">Pull desktop logs</text>
+              <rect x="8" y="88" width="184" height="58" rx="8" fill="#faf9f6" stroke="#1a1712" stroke-width="2"/>
+              <text x="22" y="112" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a1712">Codex watcher</text>
+              <text x="22" y="131" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#57524a">Pull desktop logs</text>
 
-              <rect x="8" y="188" width="184" height="62" rx="8" fill="#faf9f6" stroke="#1a1712" stroke-width="2" stroke-dasharray="5 4"/>
-              <text x="22" y="213" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a1712">Any script or CI</text>
-              <text x="22" y="233" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#57524a">KnockKnock.exe set</text>
+              <rect x="8" y="162" width="184" height="58" rx="8" fill="#faf9f6" stroke="#e04d16" stroke-width="2"/>
+              <text x="22" y="186" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a1712">Remote SSH / VPS</text>
+              <text x="22" y="205" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#57524a">knockknock-remote</text>
+
+              <rect x="8" y="236" width="184" height="58" rx="8" fill="#faf9f6" stroke="#1a1712" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="22" y="260" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a1712">Any script or CI</text>
+              <text x="22" y="279" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#57524a">KnockKnock.exe set</text>
 
               <!-- Connectors left -> middle -->
-              <path d="M192 51 C220 51, 218 135, 244 135" fill="none" stroke="#1a1712" stroke-width="2"/>
-              <path d="M192 135 L244 135" fill="none" stroke="#1a1712" stroke-width="2"/>
-              <path d="M192 219 C220 219, 218 135, 244 135" fill="none" stroke="#1a1712" stroke-width="2"/>
-              <polygon points="246,135 237,130 237,140" fill="#1a1712"/>
+              <path d="M192 43 C220 43, 218 155, 244 155" fill="none" stroke="#1a1712" stroke-width="2"/>
+              <path d="M192 117 C220 117, 218 155, 244 155" fill="none" stroke="#1a1712" stroke-width="2"/>
+              <path d="M192 191 C220 191, 218 155, 244 155" fill="none" stroke="#e04d16" stroke-width="2"/>
+              <path d="M192 265 C220 265, 218 155, 244 155" fill="none" stroke="#1a1712" stroke-width="2"/>
+              <polygon points="246,155 237,150 237,160" fill="#1a1712"/>
 
-              <!-- Alerts Folder -->
-              <rect x="248" y="86" width="144" height="98" rx="8" fill="#1c1915"/>
-              <text x="262" y="112" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#fff273">Local alerts</text>
-              <text x="262" y="134" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#f5f2eb">codex.json</text>
-              <text x="262" y="152" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#f5f2eb">antigravity-*.json</text>
-              <text x="262" y="170" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#b7b1a5">atomic JSON files</text>
+              <!-- Alerts Store + Optional Bridge -->
+              <rect x="248" y="94" width="144" height="122" rx="8" fill="#1c1915"/>
+              <text x="262" y="120" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#fff273">Alerts + Bridge</text>
+              <text x="262" y="142" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#f5f2eb">codex.json</text>
+              <text x="262" y="160" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#f5f2eb">antigravity-*.json</text>
+              <text x="262" y="180" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#f5a673">127.0.0.1:47621</text>
+              <text x="262" y="198" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#b7b1a5">opt-in Bearer HTTP</text>
 
               <!-- Connector middle -> right -->
-              <line x1="392" y1="135" x2="424" y2="135" stroke="#1a1712" stroke-width="2"/>
-              <polygon points="427,135 418,130 418,140" fill="#1a1712"/>
+              <line x1="392" y1="155" x2="424" y2="155" stroke="#1a1712" stroke-width="2"/>
+              <polygon points="427,155 418,150 418,160" fill="#1a1712"/>
 
               <!-- Knock Knock Window -->
-              <rect x="430" y="74" width="142" height="122" rx="6" fill="url(#kkTile)" stroke="#1a1712" stroke-width="4"/>
-              <text x="444" y="106" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1a1712">Knock Knock</text>
-              <line x1="434" y1="120" x2="568" y2="120" stroke="#1a1712" stroke-width="1.5"/>
-              <text x="444" y="142" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#1a1712">Always on top</text>
-              <text x="444" y="160" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#1a1712">No focus steal</text>
-              <text x="444" y="178" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#1a1712">Click to open</text>
+              <rect x="430" y="94" width="142" height="122" rx="6" fill="url(#kkTile)" stroke="#1a1712" stroke-width="4"/>
+              <text x="444" y="126" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1a1712">Knock Knock</text>
+              <line x1="434" y1="140" x2="568" y2="140" stroke="#1a1712" stroke-width="1.5"/>
+              <text x="444" y="162" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#1a1712">Always on top</text>
+              <text x="444" y="180" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#1a1712">No focus steal</text>
+              <text x="444" y="198" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#1a1712">Click to open</text>
             </svg>
           </div>
 
@@ -834,12 +840,12 @@
               <p>Uses native Windows no-activate tool-window flags so alerts pop up topmost on your active monitor while keyboard focus stays in your current app.</p>
             </li>
             <li>
-              <h3>Self-healing and manually dismissible</h3>
-              <p>Watcher processes attach their PID so crashed adapters auto-clean, informational alerts clear when you focus their app, and every row has an instant &times; button.</p>
+              <h3>Self-healing and stateless debouncing</h3>
+              <p>Watcher PIDs auto-clean on crash, informational alerts clear on focus, <code>delayMs</code> defers noisy transient alerts so they cancel silently if resolved in time, and every row has an instant &times; button.</p>
             </li>
             <li>
-              <h3>Zero external dependencies</h3>
-              <p>A single lightweight Windows binary compiled against built-in .NET Framework 4.x with no background server, open ports, or installer bloat.</p>
+              <h3>Zero external dependencies &amp; opt-in Remote Bridge</h3>
+              <p>A single lightweight Windows binary compiled against built-in .NET Framework 4.x. Off by default, its embedded <code>127.0.0.1</code> Bearer-authenticated bridge lets remote Linux/SSH sessions alert your laptop over SSH <code>RemoteForward</code> with no Admin rights or firewall changes.</p>
             </li>
           </ul>
         </div>
@@ -901,13 +907,14 @@ cd knock-knock
 
         <div class="tablist" role="tablist" aria-label="Integration guides">
           <button type="button" role="tab" id="tab-agy" aria-selected="true" aria-controls="panel-agy" tabindex="0">Antigravity</button>
+          <button type="button" role="tab" id="tab-bridge" aria-selected="false" aria-controls="panel-bridge" tabindex="-1">Remote Bridge (SSH)</button>
           <button type="button" role="tab" id="tab-codex" aria-selected="false" aria-controls="panel-codex" tabindex="-1">Codex</button>
           <button type="button" role="tab" id="tab-cli" aria-selected="false" aria-controls="panel-cli" tabindex="-1">Scripts &amp; CLI</button>
         </div>
 
         <div class="tabpanel" id="panel-agy" role="tabpanel" aria-labelledby="tab-agy">
           <p>
-            Run the bundled installer inside the repository to compile <code>KnockKnockAntigravityHook.exe</code> and register global hooks in <code>~/.gemini/config/hooks.json</code>. Turn completions auto-clear when you switch back to Antigravity; <code>ask_question</code> prompts stay active until answered.
+            The dedicated companion repo <a href="https://github.com/shaimach/knock-knock-for-antigravity">knock-knock-for-antigravity</a> connects both <strong>local Windows</strong> and <strong>remote Linux/SSH</strong> Antigravity sessions to Knock Knock. Turn completions auto-clear on focus, <code>ask_question</code> prompts stay active until answered, and a configurable permission-prompt heuristic uses <code>delayMs</code> stateless debouncing so fast auto-approved commands never flash.
           </p>
           <div class="copyable">
             <span class="copy">
@@ -922,11 +929,49 @@ cd knock-knock
               </button>
               <span class="tip" role="status"></span>
             </span>
-            <pre tabindex="0"><code id="agy-snippet">.\integrations\antigravity\build.ps1
-.\integrations\antigravity\install.ps1</code></pre>
+            <pre tabindex="0"><code id="agy-snippet"># On Windows (local Antigravity sessions)
+git clone https://github.com/shaimach/knock-knock-for-antigravity.git
+cd knock-knock-for-antigravity
+.\install.ps1
+
+# On a remote Linux/SSH host (forwards alerts via Remote Bridge)
+./install.sh --host-label my-vps</code></pre>
           </div>
           <p>
-            See <a href="https://github.com/shaimach/knock-knock/blob/main/integrations/antigravity/README.md">integrations/antigravity/README.md</a> for event mapping details.
+            See <a href="https://github.com/shaimach/knock-knock-for-antigravity">shaimach/knock-knock-for-antigravity</a> for heuristic settings and event mapping details.
+          </p>
+        </div>
+
+        <div class="tabpanel" id="panel-bridge" role="tabpanel" aria-labelledby="tab-bridge" hidden>
+          <p>
+            Enable Knock Knock's built-in loopback HTTP bridge on Windows, add one <code>RemoteForward</code> line to your SSH config, and send alerts from any Linux or macOS server with zero open firewall ports.
+          </p>
+          <div class="copyable">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="bridge-snippet" aria-label="Copy Remote Bridge setup commands">
+                <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+            <pre tabindex="0"><code id="bridge-snippet"># 1. On Windows: initialize loopback bridge &amp; print bearer token
+KnockKnock.exe bridge init
+KnockKnock.exe bridge token
+
+# 2. In Windows ~/.ssh/config for your remote host
+RemoteForward 127.0.0.1:47621 127.0.0.1:47621
+
+# 3. On the remote host: send alerts over the SSH tunnel
+knockknock-remote set --id build --title "Remote build finished" \
+  --detail "Tests passed (my-vps)" --process "WindowsTerminal" --clear-on-click</code></pre>
+          </div>
+          <p>
+            Full HTTP API and Tailscale notes: <a href="https://github.com/shaimach/knock-knock/blob/main/bridge/README.md">bridge/README.md</a>.
           </p>
         </div>
 
@@ -1034,6 +1079,11 @@ KnockKnock.exe clear --all</code></pre>
                 <td>integer</td>
                 <td>Auto-prunes orphaned alerts if a watcher process exits or after an expiry window.</td>
               </tr>
+              <tr>
+                <td><code>delayMs</code>, <code>notBeforeUtc</code></td>
+                <td>integer / ISO string</td>
+                <td>Defers display until the grace period elapses; clearing the alert early cancels it silently before it ever renders.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -1047,7 +1097,8 @@ KnockKnock.exe clear --all</code></pre>
       <ul class="footer-links">
         <li><a href="https://github.com/shaimach/knock-knock">GitHub</a></li>
         <li><a href="https://github.com/shaimach/knock-knock/blob/main/README.md">Full README</a></li>
-        <li><a href="https://github.com/shaimach/knock-knock/blob/main/docs/CODEX_INTEGRATION.md">Codex Spec</a></li>
+        <li><a href="https://github.com/shaimach/knock-knock/blob/main/bridge/README.md">Remote Bridge</a></li>
+        <li><a href="https://github.com/shaimach/knock-knock-for-antigravity">Antigravity Hook</a></li>
         <li><a href="https://github.com/shaimach/knock-knock-for-codex">Codex Watcher</a></li>
       </ul>
     </div>
