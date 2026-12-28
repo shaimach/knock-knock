@@ -6,6 +6,7 @@ using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
 using System.Net;
+using System.Net.Sockets;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
@@ -261,6 +262,49 @@ namespace KnockKnock
             }
         }
 
+        private static int SendRawHttpStatus(int port, string method, string rawTarget, string token, string jsonBody, out string responseBody)
+        {
+            byte[] bodyBytes = jsonBody != null ? Encoding.UTF8.GetBytes(jsonBody) : new byte[0];
+            var sb = new StringBuilder();
+            sb.AppendFormat(CultureInfo.InvariantCulture, "{0} {1} HTTP/1.1\r\n", method, rawTarget);
+            sb.Append("Host: 127.0.0.1\r\n");
+            if (!String.IsNullOrEmpty(token))
+                sb.AppendFormat(CultureInfo.InvariantCulture, "Authorization: Bearer {0}\r\n", token);
+            if (jsonBody != null)
+            {
+                sb.Append("Content-Type: application/json; charset=utf-8\r\n");
+                sb.AppendFormat(CultureInfo.InvariantCulture, "Content-Length: {0}\r\n", bodyBytes.Length);
+            }
+            sb.Append("Connection: close\r\n\r\n");
+            byte[] headBytes = Encoding.ASCII.GetBytes(sb.ToString());
+
+            using (var client = new TcpClient())
+            {
+                client.ReceiveTimeout = 3000;
+                client.SendTimeout = 3000;
+                client.Connect(IPAddress.Loopback, port);
+                using (NetworkStream stream = client.GetStream())
+                {
+                    stream.Write(headBytes, 0, headBytes.Length);
+                    if (bodyBytes.Length > 0) stream.Write(bodyBytes, 0, bodyBytes.Length);
+                    stream.Flush();
+                    using (var reader = new StreamReader(stream, Encoding.UTF8))
+                    {
+                        string raw = reader.ReadToEnd();
+                        int sep = raw.IndexOf("\r\n\r\n", StringComparison.Ordinal);
+                        responseBody = sep >= 0 ? raw.Substring(sep + 4) : String.Empty;
+                        int firstLineEnd = raw.IndexOf("\r\n", StringComparison.Ordinal);
+                        string statusLine = firstLineEnd >= 0 ? raw.Substring(0, firstLineEnd) : raw;
+                        string[] parts = statusLine.Split(' ');
+                        int code;
+                        if (parts.Length >= 2 && Int32.TryParse(parts[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out code))
+                            return code;
+                        return 0;
+                    }
+                }
+            }
+        }
+
         private static void BridgeHttp()
         {
             string dir = Path.Combine(Path.GetTempPath(), "kk-bridge-" + Guid.NewGuid().ToString("N"));
@@ -321,11 +365,9 @@ namespace KnockKnock
                             "GET /alerts?includeDeferred=1 should include deferred alert");
                     }
 
-                    // Path traversal rejected
-                    using (SendHttp(baseUrl + "/alerts/..%2Fevil", "PUT", token, "{\"title\":\"Bad\"}", out status, out body))
-                    {
-                        Check(status == 400, "Path traversal alert id must return 400, got " + status);
-                    }
+                    // Path traversal rejected (sent raw so .NET Uri does not collapse ..%2F client-side)
+                    status = SendRawHttpStatus(server.ListeningPort, "PUT", "/alerts/..%2Fevil", token, "{\"title\":\"Bad\"}", out body);
+                    Check(status == 400, "Path traversal alert id must return 400, got " + status);
 
                     // DELETE by id clears deferred alert
                     using (SendHttp(baseUrl + "/alerts/remote-delay", "DELETE", token, null, out status, out body))
