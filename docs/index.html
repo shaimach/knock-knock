@@ -1008,8 +1008,10 @@
 3. Download https://github.com/shaimach/knock-knock-for-codex/raw/main/KnockKnockForCodex.exe to %LOCALAPPDATA%\Programs\Knock Knock for Codex\KnockKnockForCodex.exe.
 4. Create Windows Startup shortcuts ("Knock Knock.lnk" and "Knock Knock for Codex.lnk") in %APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup pointing to those two executables so both start automatically when I sign in.
 5. Launch both executables now and verify both processes are running.
-6. Trigger a quick test alert so I can confirm it works:
-   "%LOCALAPPDATA%\Programs\Knock Knock\KnockKnock.exe" set --id install-test --title "Knock Knock is ready" --detail "Codex watcher is running" --action "Click to dismiss" --clear-on-click</code></pre>
+6. Enable Codex debug logging for my Windows user so the watcher detects host approval requests promptly. Debug logs can include command text and request parameters. Run this in PowerShell:
+   [Environment]::SetEnvironmentVariable('CODEX_MAX_LOG_LEVEL', 'debug', 'User')
+7. Ask me to fully quit ChatGPT Desktop, reopen it from the Start menu, and return to this chat.
+8. When I say I am ready, give me five seconds to switch to my browser, then issue one harmless read-only command that requires my approval. Have me confirm the pulsing Knock Knock alert appears while the browser still has focus and clears after I answer.</code></pre>
           </div>
           <p class="manual-note">
             Prefer to install manually? Follow the step-by-step instructions in the <a href="https://github.com/shaimach/knock-knock/blob/main/README.md#manual-installation">knock-knock README</a> and <a href="https://github.com/shaimach/knock-knock-for-codex/blob/main/README.md#manual-installation">knock-knock-for-codex README</a>.

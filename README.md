@@ -120,6 +120,8 @@ See [bridge/README.md](bridge/README.md) for the full HTTP API and Tailscale set
 
 ### Integrating Codex (`knock-knock-for-codex`)
 
+For background approval alerts, install the Windows watcher, enable Codex host debug logging, and fully restart ChatGPT Desktop. Verify the integration with a real approval while your browser has focus. [Codex watcher installation instructions](https://github.com/shaimach/knock-knock-for-codex#manual-installation)
+
 See [docs/CODEX_INTEGRATION.md](docs/CODEX_INTEGRATION.md) for the specification for [knock-knock-for-codex](https://github.com/shaimach/knock-knock-for-codex).
 
 ### Integrating Antigravity (`knock-knock-for-antigravity`)
